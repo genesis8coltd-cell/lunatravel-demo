@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>掲載の登録｜ルナトラベル</title>
+<link rel="icon" href="images/logo-lunatora.png">
+<link rel="stylesheet" href="css/crm.css">
+<link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+<!--
+  イベント・飲食店の登録ページ（社内向けの見本）
+  - 登録した内容は、このブラウザの localStorage（luna.register.v1）にだけ保存され、
+    同じブラウザで開いたお客様向けサイトにすぐ反映されます（イベント一覧・詳細、スケジュールの「周辺の飲食店」）。
+  - ビザは visa.html（ビザの一覧・各国の案内）とヘッダーのビザのメニューに反映されます。
+  - お土産・雑貨は shop.html（一覧・商品の案内）とヘッダーのメニューに反映されます。
+  - 本番のデータにするときは「データを書き出す」で出てきた内容を js/data.js（イベント・ビザ・お土産）と js/spots.js（飲食店）に貼り付けます。
+-->
+<div class="crm">
+  <aside class="side">
+    <a class="side-logo" href="crm.html">
+      <img src="images/logo-lunatora.png" width="34" height="34" alt="">
+      <span><b>ルナトラベル</b><small>掲載の登録</small></span>
+    </a>
+    <nav class="side-nav" aria-label="登録メニュー">
+      <a href="#event" data-view="event"><i>★</i>イベント</a>
+      <a href="#spot" data-view="spot"><i>🍴</i>飲食店</a>
+      <a href="#visa" data-view="visa"><i>🛂</i>ビザ</a>
+      <a href="#goods" data-view="goods"><i>🎁</i>お土産・雑貨</a>
+      <a href="crm.html"><i>←</i>顧客管理に戻る</a>
+    </nav>
+    <a class="side-site" href="index.html">お客様向けサイトを開く ↗</a>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <h1 id="viewTitle">イベントの登録</h1>
+      <span class="demo-badge">デモ</span>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="exportBtn">データを書き出す</button>
+      </div>
+    </header>
+    <p class="notice">登録した内容は、このブラウザの中にだけ保存されます。同じブラウザでお客様向けサイトを開くと、すぐに表示されます。</p>
+    <main id="view" class="view reg"></main>
+  </div>
+</div>
+
+<div class="drawer-bg" id="dlgBg" hidden></div>
+<aside class="drawer" id="dlg" hidden aria-modal="true" role="dialog" aria-labelledby="dlgTitle">
+  <div class="drawer-head">
+    <div class="drawer-title" id="dlgTitle">データを書き出す</div>
+    <button type="button" class="drawer-close" id="dlgClose" aria-label="閉じる">×</button>
+  </div>
+  <div class="drawer-body" id="dlgBody"></div>
+</aside>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/spots.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

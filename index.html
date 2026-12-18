@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北海道・ドバイの現地ツアー・アクティビティ｜ルナトラベル</title>
+<meta name="claude:search" content="北海道とドバイの現地ツアーを探して予約する旅行サイトの見本です。アクティビティ・フォト撮影・ビジネス視察・ビザ・イベント・お土産のタブから地域別に探せます。オレンジを基調にした予約サイト型のデザインで、掲載内容を登録する管理ページも付いています。">
+<meta name="description" content="ルナトラベル｜ドバイの現地ツアー、デザートサファリ、フライングドレス撮影、法人向け視察・社員旅行の手配。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="top">
+
+<!-- ヘッダー・カテゴリーナビ・フッター・メニュー類は js/common.js が差し込みます -->
+<!-- 見出しの文言はこのファイル、一覧の中身（ツアー・バナーなど）は js/data.js で変えられます -->
+
+<main>
+  <div class="top-wrap">
+    <!-- ヒーロー（検索） -->
+    <section class="hero" aria-label="検索">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero-card">
+        <div class="hero-left">
+          <a href="list.html" class="hero-media" id="heroMedia" hidden><span data-ico="media" data-size="18"></span><span data-site="media"></span></a>
+          <h1 class="hero-title" data-site="catch">ドバイを、もっと自由に。</h1>
+          <p class="hero-sub" data-site="sub">ドバイの現地ツアー・アクティビティ</p>
+          <p class="hero-stats">アクティビティ：<a href="list.html" data-site="stat-activities">0</a><span class="bar">｜</span>体験談：<a href="#" data-site="stat-reviews">0</a></p>
+          <form class="search search-pill js-search" role="search" id="heroSearch">
+            <input type="text" data-site-placeholder aria-label="行き先、やりたいことから探す" autocomplete="off">
+            <button type="submit" class="search-btn" aria-label="検索"><span data-ico="search" data-size="20"></span></button>
+            <div class="suggest" hidden></div>
+          </form>
+        </div>
+        <div class="area-box">
+          <button type="button" class="btn-primary" id="areaOpen" data-open="area"><span data-ico="pin" data-size="18"></span>エリアから探す</button>
+          <!-- 行き先のタブ（js/data.js の regions から作ります。行き先が1つのときはタブを出しません） -->
+          <div class="tabs" role="tablist" id="popularTabs"></div>
+          <div class="pills" id="popularPills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- バナー -->
+    <section class="banner-band" aria-label="お知らせ・特集">
+      <div class="container">
+        <div class="carousel" data-carousel data-dots id="bannerCarousel">
+          <div class="car-track" id="bannerList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- メディア掲載ツアー（js/data.js の SITE.media と、tags に目印を付けたツアー） -->
+  <section class="sec container" id="mediaSec" aria-labelledby="t-media" hidden>
+    <div class="sec-head"><h2 class="sec-title" id="t-media"><span data-ico="media" data-size="22"></span><span id="mediaTitle"></span></h2><a href="list.html" class="sec-more" id="mediaMore">すべて見る</a></div>
+    <p class="sec-lead" id="mediaLead"></p>
+    <div class="carousel" data-carousel><div class="car-track" id="mediaList"></div></div>
+  </section>
+
+  <section class="sec container" aria-labelledby="t-recommend">
+    <div class="sec-head"><h2 class="sec-title" id="t-recommend">おすすめのアクティビティ</h2></div>
+    <div class="carousel" data-carousel><div class="car-track" id="recommendList"></div></div>
+  </section>
+
+  <section class="sec container" aria-labelledby="t-promo">
+    <div class="sec-head"><h2 class="sec-title" id="t-promo">特集・目的から探す</h2></div>
+    <div class="carousel" data-carousel><div class="car-track track-tight" id="promoList"></div></div>
+  </section>
+
+  <!-- エリアごとの人気アクティビティ（js/data.js の countryPicks） -->
+  <div id="countrySections"></div>
+
+  <!-- フライングドレス・法人向けの特集 -->
+  <section class="feature-band" aria-label="特集">
+    <div class="container">
+      <div class="carousel" data-carousel data-nobtn data-dots><div class="car-track feature-row" id="featureList"></div></div>
+    </div>
+  </section>
+
+  <section class="sec container sec-biz" aria-labelledby="t-biz">
+    <div class="sec-head"><h2 class="sec-title" id="t-biz">法人のお客様へ</h2><a href="corporate.html" class="sec-more">くわしく見る</a></div>
+    <div class="biz-grid" id="bizList"></div>
+  </section>
+
+  <section class="sec container" aria-labelledby="t-guide">
+    <div class="sec-head"><h2 class="sec-title" id="t-guide">旅行ガイド</h2><a href="#" class="sec-more">すべて見る</a></div>
+    <div class="carousel" data-carousel><div class="car-track" id="guideList"></div></div>
+  </section>
+
+  <section class="sec container sec-ideas" aria-labelledby="t-ideas">
+    <div class="sec-head"><h2 class="sec-title" id="t-ideas">行き先のアイデア</h2></div>
+    <div class="carousel" data-carousel><div class="car-track track-tight" id="posterList"></div></div>
+  </section>
+
+  <section class="sec container sec-reviews" aria-labelledby="t-reviews">
+    <div class="sec-head"><h2 class="sec-title" id="t-reviews">最新５つ星体験談</h2></div>
+    <div class="carousel" data-carousel data-dots><div class="car-track track-tight" id="reviewList"></div></div>
+  </section>
+
+  <section class="sec container sec-areas" aria-labelledby="t-areas">
+    <div class="sec-head"><h2 class="sec-title" id="t-areas">取り扱いエリア</h2></div>
+    <div class="area-grid" id="areaGrid"></div>
+    <div class="area-rows" id="areaRows"></div>
+  </section>
+</main>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/top.js"></script>
+</body>
+</html>

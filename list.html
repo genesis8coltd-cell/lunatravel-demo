@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アクティビティ一覧</title>
+<meta name="description" content="エリア・カテゴリー・キーワードで探せるアクティビティ一覧（サンプル）">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="list">
+<!--
+  一覧（検索結果）ページ
+  URL の例： list.html?area=オアフ島 ／ list.html?category=tour ／ list.html?area=タイ&category=cruise ／ list.html?q=星空
+  ヘッダー・フッターは js/common.js、このページの動きは js/list.js にあります。
+-->
+
+<main class="page">
+  <div class="container">
+    <div class="crumbs" id="crumbs"></div>
+
+    <header class="list-head">
+      <h1 class="page-title" id="listTitle"></h1>
+      <div class="list-rate" id="listRate"></div>
+      <p class="list-intro" id="listIntro"></p>
+    </header>
+
+    <div class="list-links">
+      <div class="area-row" id="siblingRow" hidden>
+        <span class="area-row-label" id="siblingLabel">ほかのエリア</span>
+        <div class="carousel" data-carousel data-nobtn><div class="car-track" id="siblingList"></div></div>
+      </div>
+      <div class="area-row" id="catRow">
+        <span class="area-row-label">カテゴリー</span>
+        <div class="carousel" data-carousel data-nobtn><div class="car-track" id="catChips"></div></div>
+      </div>
+    </div>
+    <!-- イベントの種類（イベントを見ているときだけ表示。data.js の eventTypes から作ります） -->
+    <div class="echips" id="eventChips" hidden aria-label="イベントの種類"></div>
+  </div>
+
+  <!-- ランキング（エリアやカテゴリーを絞り込んでいないときに表示） -->
+  <section class="sec container rank-sec" id="rankSec" aria-labelledby="rankTitle" hidden>
+    <div class="sec-head"><h2 class="sec-title" id="rankTitle">ランキング</h2></div>
+    <div class="tabs tabs-inline" role="tablist" id="rankTabs">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-tab="pop">売れ筋</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="rate">満足度</button>
+    </div>
+    <div class="carousel" data-carousel id="rankCarousel"><div class="car-track" id="rankList"></div></div>
+  </section>
+
+  <!-- 絞り込みバー（スクロールすると上部に固定されます） -->
+  <div class="filter-band" id="filterBand">
+    <div class="container filter-in">
+      <p class="filter-q">旅のご予定はお決まりですか？</p>
+      <div class="filter-btns">
+        <div class="trip" id="tripBox"></div>
+        <button type="button" class="f-btn" id="condBtn" aria-haspopup="dialog"><span data-ico="filter" data-size="18"></span><span id="condLabel">条件</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="list-body">
+    <div class="container">
+      <div class="result-head">
+        <div>
+          <h2 class="result-count" id="resultCount"></h2>
+          <p class="result-note">表示料金は大人1名あたりの目安です（サンプルデータ）。</p>
+        </div>
+        <label class="sort">並び順
+          <select id="sortSel">
+            <option value="pop">人気順</option>
+            <option value="rate">評価の高い順</option>
+            <option value="priceAsc">料金が低い順</option>
+            <option value="priceDesc">料金が高い順</option>
+          </select>
+        </label>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="cas-grid" id="results"></div>
+      <div class="more-wrap"><button type="button" class="btn-outline btn-more" id="moreBtn" hidden></button></div>
+      <div class="empty" id="empty" hidden>
+        <h3>条件に合うアクティビティが見つかりませんでした</h3>
+        <p>条件をゆるめるか、別のエリア・キーワードでお試しください。</p>
+        <button type="button" class="btn-primary" id="emptyClear">条件をクリアする</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 「条件」モーダル -->
+<div class="modal" id="condModal" role="dialog" aria-modal="true" aria-labelledby="condTitle" hidden>
+  <form class="modal-panel" id="condForm">
+    <h2 class="modal-title" id="condTitle">条件で絞り込む</h2>
+    <button type="button" class="modal-close" aria-label="閉じる" data-close><span data-ico="close" data-size="16"></span></button>
+
+    <div class="cond-group">
+      <h3>こだわり条件</h3>
+      <div class="cond-opts" id="condTags"></div>
+    </div>
+    <div class="cond-group">
+      <h3>所要時間</h3>
+      <div class="cond-opts">
+        <label class="opt"><input type="radio" name="dur" value="" checked><span>指定なし</span></label>
+        <label class="opt"><input type="radio" name="dur" value="short"><span>3時間以内</span></label>
+        <label class="opt"><input type="radio" name="dur" value="half"><span>3〜6時間</span></label>
+        <label class="opt"><input type="radio" name="dur" value="long"><span>6時間以上</span></label>
+      </div>
+    </div>
+    <div class="cond-group">
+      <h3>料金（1名あたり）</h3>
+      <div class="cond-opts">
+        <label class="opt"><input type="radio" name="priceMax" value="" checked><span>指定なし</span></label>
+        <label class="opt"><input type="radio" name="priceMax" value="5000"><span>〜¥5,000</span></label>
+        <label class="opt"><input type="radio" name="priceMax" value="10000"><span>〜¥10,000</span></label>
+        <label class="opt"><input type="radio" name="priceMax" value="20000"><span>〜¥20,000</span></label>
+      </div>
+    </div>
+    <div class="cond-group">
+      <h3>おトク</h3>
+      <div class="cond-opts">
+        <label class="opt"><input type="checkbox" name="sale" value="1"><span>キャンペーン中のみ</span></label>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" class="link-btn" id="condClear">条件をクリア</button>
+      <button type="button" class="btn-primary" id="condApply" data-close>結果を表示する</button>
+    </div>
+  </form>
+</div>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/list.js"></script>
+</body>
+</html>

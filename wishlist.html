@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保存リスト</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="wishlist">
+<!-- 保存リスト：ハートを押したアクティビティを、このブラウザの中（localStorage）に保存して表示します -->
+
+<main class="page wish-page">
+  <div class="container">
+    <div class="wish-head">
+      <h1 class="page-title">保存リスト</h1>
+      <p id="wishCount"></p>
+    </div>
+    <div class="cas-grid" id="wishList"></div>
+    <div class="empty" id="wishEmpty" hidden>
+      <h2>保存したアクティビティはまだありません</h2>
+      <p>気になるアクティビティのハートを押すと、ここにまとめて表示されます。<br>保存した内容は、いまお使いのブラウザにだけ記録されます。</p>
+      <a href="index.html" class="btn-primary">アクティビティを探す</a>
+    </div>
+  </div>
+
+  <section class="sec container" aria-labelledby="t-reco" style="padding-bottom:16px">
+    <div class="sec-head"><h2 class="sec-title" id="t-reco">あなたにおすすめのアクティビティ</h2></div>
+    <div class="carousel" data-carousel><div class="car-track" id="recoList"></div></div>
+  </section>
+</main>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/wishlist.js"></script>
+</body>
+</html>

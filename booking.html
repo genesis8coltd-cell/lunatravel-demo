@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご予約</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="booking" data-pay-endpoint="">
+<!--
+  予約ページ
+  入力 → 確認 → お支払い → 完了 の4ステップです。お支払いは Stripe の支払いページ（Stripe Checkout）へ移動する想定で、
+  カード情報をこのサイトで受け取る画面はありません。
+
+  ■ いまはサンプル動作です
+    上の <body> の data-pay-endpoint が空のあいだは、入力内容をどこにも送信・保存せず、完了画面を出すだけです。
+  ■ 本番でつなぐとき
+    data-pay-endpoint に、Stripe の支払いページを作るサーバーの URL を書きます
+    （例 data-pay-endpoint="https://api.example.com/create-checkout-session"）。
+    サーバーの見本は server-sample/ にあります。くわしい流れは js/booking.js の冒頭をご覧ください。
+-->
+
+<main class="page">
+  <div class="container">
+    <ol class="steps" id="steps" aria-label="予約の流れ">
+      <li>お客様情報の入力</li>
+      <li>内容の確認</li>
+      <li>お支払い</li>
+      <li>予約完了</li>
+    </ol>
+    <div id="bookRoot"></div>
+  </div>
+</main>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

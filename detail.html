@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アクティビティ詳細</title>
+<meta name="description" content="アクティビティの詳細・プラン・体験談（サンプル）">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="detail">
+<!--
+  詳細ページ
+  URL の例： detail.html?id=a011
+  中身は js/detail.js が data.js・catalog.js のデータから組み立てます。
+-->
+
+<main class="page" id="detailRoot"></main>
+
+<!-- 画面下に追従する予約バー -->
+<div class="buy-bar" id="buyBar" hidden>
+  <div class="container buy-in">
+    <div class="buy-plan"><strong id="barPlan"></strong><span id="barInfo"></span></div>
+    <div class="buy-right">
+      <div class="buy-price"><small id="barNote">合計</small><b id="barPrice"></b></div>
+      <button type="button" class="btn-primary btn-book" data-book>今すぐ予約する</button>
+      <span id="barWish"></span>
+    </div>
+  </div>
+</div>
+
+<!-- 写真の拡大表示 -->
+<div class="modal modal-photo" id="photoModal" role="dialog" aria-modal="true" aria-label="写真" hidden>
+  <div class="photo-panel">
+    <button type="button" class="modal-close" aria-label="閉じる" data-close><span data-ico="close" data-size="16"></span></button>
+    <div class="carousel" data-carousel data-dots id="photoCarousel"><div class="car-track" id="photoTrack"></div></div>
+  </div>
+</div>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/spots.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フライングドレス｜ルナトラベル</title>
+<meta name="description" content="ドバイの砂漠で、風になびくドレスを撮影するフライングドレス。撮影地・プラン・当日の流れをご案内します。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="flyingdress">
+<!--
+  フライングドレスの特集ページ
+  - 文章はこのファイルを直接書き換えてください（内容はすべて仮のものです）
+  - 撮影ロケーションとプランの一覧は js/flyingdress.js が、js/data.js のフライングドレスのツアーから作ります
+  - 写真は data-pic="ファイル名" で指定しています（写真の一覧は js/photos.js）。いまはフリー素材のイメージ写真です。
+    自社の作例に替えるときは <img data-scene="…" data-pic="…"> を <img src="images/…"> に、
+    いちばん上の画像は <div class="lp-hero-img" style="background-image:url(images/…)"> にしてください
+-->
+
+<main class="lp lp-dress">
+  <section class="lp-hero" aria-labelledby="lpTitle">
+    <div class="lp-hero-img" data-scene-bg="dress" data-seed="fd-hero" data-pic="dress-figure-dune-ridge" data-w="900" data-h="560" role="img" aria-label="砂漠でドレスの裾が風になびくイメージ"></div>
+    <div class="container">
+      <div class="lp-hero-text">
+        <p class="lp-kicker">FLYING DRESS</p>
+        <h1 class="lp-title" id="lpTitle">フライングドレス</h1>
+        <p class="lp-lead">長いドレスの裾を風になびかせて、ドバイの砂漠を背景に撮影するフォト体験です。ドレスの貸出からカメラマンの同行まで、まとめておまかせいただけます。</p>
+        <ul class="lp-tags">
+          <li><span data-ico="check" data-size="14"></span>ドレスレンタル込み</li>
+          <li><span data-ico="check" data-size="14"></span>カメラマン同行</li>
+          <li><span data-ico="check" data-size="14"></span>日本語で相談OK</li>
+        </ul>
+        <div class="lp-actions">
+          <a href="#plans" class="btn-primary">プランを見る</a>
+          <a href="#spots" class="btn-outline">撮影地から選ぶ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" aria-labelledby="t-about">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">ABOUT</span>
+        <h2 id="t-about">フライングドレスとは</h2>
+        <p>数メートルある長い裾のドレスを着て、風に舞う瞬間を写真に残す撮影体験です。旅の記念や、ハネムーン・記念日の一枚に選ばれています。</p>
+      </div>
+      <div class="lp-grid-3">
+        <div class="lp-card">
+          <span class="lp-ico"><span data-ico="camera" data-size="24"></span></span>
+          <h3>絶景を背景に、プロが撮影</h3>
+          <p>砂丘の稜線や夕日に染まる砂漠など、ドバイならではの景色の中で、カメラマンがポーズをご案内しながら撮影します。</p>
+        </div>
+        <div class="lp-card">
+          <span class="lp-ico"><span data-ico="flyingdress" data-size="24"></span></span>
+          <h3>ドレスは現地でレンタル</h3>
+          <p>カラーを選べるドレスをご用意しています。着付けはスタッフがお手伝いするので、手ぶらでご参加いただけます。</p>
+        </div>
+        <div class="lp-card">
+          <span class="lp-ico"><span data-ico="mail" data-size="24"></span></span>
+          <h3>写真はデータでお届け</h3>
+          <p>撮影した写真は、セレクトのうえ後日データでお渡しします。SNS やフォトブックにもそのまま使えます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec is-tint" id="spots" aria-labelledby="t-spots">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">LOCATION</span>
+        <h2 id="t-spots">撮影ロケーション</h2>
+        <p>ドバイの砂漠のなかから、撮りたい景色に合わせて選べます。</p>
+      </div>
+      <!-- js/flyingdress.js の SPOTS から作ります -->
+      <div class="spot-grid" id="spotList"></div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="plans" aria-labelledby="t-plans">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">PLAN</span>
+        <h2 id="t-plans">プランを選ぶ</h2>
+        <p>気になるプランの「詳細を見る」から、内容の確認と予約に進めます。</p>
+      </div>
+      <div class="pill-tabs" id="planTabs" role="tablist" aria-label="撮影地でしぼりこむ"></div>
+      <div class="cas-grid" id="planList"></div>
+      <p class="lp-more"><a href="list.html?category=flyingdress" class="btn-outline" id="planAll">フライングドレスのプランをすべて見る</a></p>
+    </div>
+  </section>
+
+  <section class="lp-sec is-soft" aria-labelledby="t-dress">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">DRESS</span>
+        <h2 id="t-dress">ドレスのカラー</h2>
+        <p>赤や青、白など、砂漠の色に映えるカラーをお選びいただけます。サイズは背中の編み上げで調整できるタイプが中心です。</p>
+      </div>
+      <ul class="swatches">
+        <li><i style="--c:#d7263d"></i>レッド</li>
+        <li><i style="--c:#2456c9"></i>ロイヤルブルー</li>
+        <li><i style="--c:#f2c230"></i>イエロー</li>
+        <li><i style="--c:#1f9d7a"></i>エメラルド</li>
+        <li><i style="--c:#f08db0"></i>ピンク</li>
+        <li><i style="--c:#7b4bb5"></i>パープル</li>
+        <li><i style="--c:#f7f5f0"></i>ホワイト</li>
+        <li><i style="--c:#222222"></i>ブラック</li>
+      </ul>
+      <p class="lp-note">※ ご用意できるカラー・サイズは、撮影地やプランによって異なります。</p>
+    </div>
+  </section>
+
+  <section class="lp-sec" aria-labelledby="t-flow">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">FLOW</span>
+        <h2 id="t-flow">当日の流れ</h2>
+      </div>
+      <ol class="flow">
+        <li><h3>ご予約・カラー選び</h3><p>希望日と撮影地、ドレスのカラーを選んで予約します。</p></li>
+        <li><h3>お迎え・集合</h3><p>ホテルへのお迎え、または集合場所でスタッフと合流します。</p></li>
+        <li><h3>着付け</h3><p>現地でスタッフがドレスの着付けをお手伝いします。</p></li>
+        <li><h3>撮影</h3><p>カメラマンがポーズをご案内しながら撮影します。</p></li>
+        <li><h3>データのお渡し</h3><p>写真は後日、データでお届けします。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec is-tint" aria-labelledby="t-gallery">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">GALLERY</span>
+        <h2 id="t-gallery">撮影イメージ</h2>
+      </div>
+      <div class="gal-grid">
+        <img data-scene="dress" data-seed="gal-1" data-pic="dress-red-road-back" data-w="450" data-h="600" alt="砂漠での撮影イメージ" loading="lazy">
+        <img data-scene="dress" data-seed="gal-2" data-pic="dress-red-shawl-dunes" data-w="450" data-h="600" alt="赤い砂丘での撮影イメージ" loading="lazy">
+        <img data-scene="dress" data-seed="gal-3" data-pic="dress-red-road-far" data-w="450" data-h="600" alt="砂漠の一本道での撮影イメージ" loading="lazy">
+        <img data-scene="dress" data-seed="gal-4" data-pic="dress-figure-wide-dunes" data-w="450" data-h="600" alt="夕暮れの砂漠での撮影イメージ" loading="lazy">
+      </div>
+      <!-- 運営者の方へ：上の4枚は雰囲気を伝えるためのイメージ写真です。自社の撮影作例が用意できたら data-pic を差し替え、下の注記を外してください -->
+      <p class="lp-note">※ 写真はイメージです。</p>
+    </div>
+  </section>
+
+  <section class="lp-sec" aria-labelledby="t-faq">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-en">FAQ</span>
+        <h2 id="t-faq">よくある質問</h2>
+      </div>
+      <div class="lp-faq" id="faqList">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="true" aria-controls="fd-faq-1"><span>ひとりでも参加できますか？</span><span data-ico="chevD" data-size="18"></span></button>
+          <div class="faq-a" id="fd-faq-1"><span>はい、おひとりでもご参加いただけます。カップルやご家族、ご友人同士での撮影もできます。</span></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="fd-faq-2"><span>ドレスのサイズが心配です。</span><span data-ico="chevD" data-size="18"></span></button>
+          <div class="faq-a" id="fd-faq-2" hidden><span>背中の編み上げで調整できるタイプを中心にご用意しています。ご予約のときに身長などをお知らせください。</span></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="fd-faq-3"><span>風が弱い日でも撮影できますか？</span><span data-ico="chevD" data-size="18"></span></button>
+          <div class="faq-a" id="fd-faq-3" hidden><span>スタッフが裾を持ち上げて動きをつくるなど、風が弱い日でも撮影できるよう工夫します。悪天候のときは日程の変更をご相談します。</span></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="fd-faq-4"><span>当日は何を着ていけばよいですか？</span><span data-ico="chevD" data-size="18"></span></button>
+          <div class="faq-a" id="fd-faq-4" hidden><span>着替えやすい服装と、ドレスにひびきにくいインナーがおすすめです。砂漠では歩きやすいサンダルが便利です。</span></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="fd-faq-5"><span>同行者も一緒に写れますか？</span><span data-ico="chevD" data-size="18"></span></button>
+          <div class="faq-a" id="fd-faq-5" hidden><span>はい、ご一緒に撮影できます。同行の方の衣装については、プランごとの案内をご確認ください。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-cta" aria-labelledby="t-cta">
+    <div class="container">
+      <h2 id="t-cta">旅の思い出に、風をまとう一枚を。</h2>
+      <p>日程や撮影地が決まっていなくても、お気軽にご相談ください。</p>
+      <div class="lp-actions">
+        <a href="list.html?category=flyingdress" class="btn-primary">プラン一覧を見る</a>
+        <a href="corporate.html#contact" class="btn-outline">団体・法人のご相談</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/flyingdress.js"></script>
+</body>
+</html>
