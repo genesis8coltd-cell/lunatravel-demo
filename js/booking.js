@@ -56,6 +56,9 @@
   ];
   const values = {};
   FIELDS.forEach((f) => { values[f.name] = ''; });
+  /* お客様登録の情報があれば、お名前・メール・電話を自動で入れる */
+  const mem = A.member && A.member();
+  if (mem) { values.last = mem.last || ''; values.first = mem.first || ''; values.email = mem.email || ''; values.tel = mem.tel || ''; }
   const meal = String(p.meal || '').slice(0, 60);
   if (meal) values.note = '自由時間に立ち寄りたいお店：' + meal;
   let agreed = false;

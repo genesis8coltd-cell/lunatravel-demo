@@ -40,7 +40,8 @@
     corporate: 'corporate.html',
     list: (p) => 'list.html' + qs(p),
     detail: (id) => 'detail.html' + qs({ id: id }),
-    booking: (p) => 'booking.html' + qs(p)
+    booking: (p) => 'booking.html' + qs(p),
+    signup: 'signup.html'
   };
   const params = () => { const o = {}; new URLSearchParams(location.search).forEach((v, k) => { o[k] = v; }); return o; };
 
@@ -473,7 +474,9 @@
      ========================================================= */
   const ctx = { area: '', tab: '' };   // いま見ているエリアとタブ（一覧・詳細ページで設定）
 
-  const menuHref = { '保存リスト': url.wishlist, '法人のお客様': url.corporate };
+  const menuHref = { '保存リスト': url.wishlist, '法人のお客様': url.corporate, '予約の確認・変更': 'signup.html', 'ログイン': 'signup.html#login', '新規お客様登録': 'signup.html#new' };
+  /* お客様登録（signup.html）でこのブラウザに保存した情報。パスワードは入っていません */
+  const member = () => { try { const m = JSON.parse(localStorage.getItem('luna.member.v1') || 'null'); return m && m.loggedIn ? m : null; } catch (e) { return null; } };
   /* ロゴ（ルナトラのマーク画像＋社名）。マークを差し替えるときは images/logo-lunatora.png を置き換えてください */
   const logoHtml = (cls) => `<a href="${url.top}" class="logo${cls ? ' ' + cls : ''}" aria-label="${esc(D.SITE.name)} トップページへ">` +
     '<img class="logo-mark" src="images/logo-lunatora.png" width="38" height="38" alt="">' +
@@ -500,8 +503,8 @@
       <a href="${url.corporate}" class="h-link">${svg('corporate', 26)}法人のお客様</a>
       <a href="${url.wishlist}" class="h-link"><span class="h-ico">${svg('heart', 26)}<span class="badge" data-wish-count hidden>0</span></span>保存リスト</a>
       <div class="user-menu">
-        <button type="button" class="h-link" id="userBtn" aria-haspopup="true" aria-expanded="false">${svg('user', 26)}ようこそ、ゲストさん</button>
-        <div class="dropdown" id="userDropdown" hidden>${D.userMenu.map((m) => `<a href="${menuHref[m] || '#'}">${esc(m)}</a>`).join('')}</div>
+        <button type="button" class="h-link" id="userBtn" aria-haspopup="true" aria-expanded="false">${svg('user', 26)}ようこそ、${member() ? esc(member().nick) : 'ゲスト'}さん</button>
+        <div class="dropdown" id="userDropdown" hidden>${(member() ? [member().nick + ' さんの登録情報'].concat(D.userMenu.slice(2)) : D.userMenu).map((m, i) => `<a href="${menuHref[m] || (member() && !i ? 'signup.html' : '#')}">${esc(m)}</a>`).join('')}</div>
       </div>
     </div>
     <div class="header-actions header-actions-sp">
@@ -553,8 +556,8 @@
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
   <div class="drawer-panel">
-    <div class="drawer-head"><strong>ようこそ、ゲストさん</strong>${closeBtn()}</div>
-    <div class="drawer-cta"><a href="#" class="btn-primary">ログイン</a><a href="#" class="btn-outline">新規会員登録</a></div>
+    <div class="drawer-head"><strong>ようこそ、${member() ? esc(member().nick) : 'ゲスト'}さん</strong>${closeBtn()}</div>
+    <div class="drawer-cta">${member() ? `<a href="${url.signup}" class="btn-outline">登録情報</a>` : `<a href="${url.signup}#login" class="btn-primary">ログイン</a><a href="${url.signup}#new" class="btn-outline">新規お客様登録</a>`}</div>
     <ul class="drawer-list" id="drawerList"></ul>
   </div>
 </div>` + (!(isTop && app) ? '' : `
@@ -934,7 +937,7 @@
     wish: wish, trip: trip, syncWish: syncWish, heartBtn: heartBtn, toast: toast,
     priceHtml: priceHtml, rateHtml: rateHtml, cardSmall: cardSmall, cardLarge: cardLarge, cassette: cassette, mediaBadge: mediaBadge, initFaq: initFaq,
     initCarousel: initCarousel, initCarousels: initCarousels, initTabs: initTabs, makeOverlay: makeOverlay, popover: popover,
-    tripControls: tripControls, initSearch: initSearch, setContext: setContext, setTitle: setTitle,
+    member: member, tripControls: tripControls, initSearch: initSearch, setContext: setContext, setTitle: setTitle,
     openArea: (from) => areaModal.open(from), openCategory: (from) => catModal.open(from)
   };
 })();

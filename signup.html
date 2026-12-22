@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ログイン・お客様登録｜ルナトラベル</title>
+<meta name="description" content="ルナトラベルのログインと、無料のお客様登録（個人・法人）のページです。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="signup">
+<!--
+  ログイン・お客様登録のページ（旅行予約サイトの登録ページの「流れ」を参考に、ルナトラベル向けに作った見本）
+  - signup.html       … 入口（会員の方／はじめての方／予約番号で確認する方）
+  - signup.html#new   … お客様登録フォーム（個人・法人）
+  - signup.html#login … ログイン
+  - 見本のため、入力内容は外部へ送信しません。パスワードはどこにも保存しません。
+    登録したお名前・メールなどは、このブラウザの中だけに保存し、予約フォームの自動入力に使います（luna.member.v1）。
+  - 本番では、登録・ログインをサーバー側（会員システム）で行い、確認メールを送る形にします。
+-->
+<main class="page">
+  <div class="container" id="signupRoot"></div>
+</main>
+
+<script src="js/scenes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/signup.js"></script>
+</body>
+</html>
