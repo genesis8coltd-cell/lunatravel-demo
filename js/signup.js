@@ -38,27 +38,50 @@
   const AREAS = ['JAPAN Hokkaido', 'ドバイ'];
   const COUNTRIES = ['日本', 'アラブ首長国連邦', 'その他の国・地域'];
 
-  /* ---------- 入口 ---------- */
+  /* ---------- 入口（1列：同意 → 会員 → はじめて → ゲスト） ---------- */
+  const NEWS = 'luna.news.v1';
   function renderHub() {
     A.setTitle('ログイン・お客様登録');
     const m = load();
-    root.innerHTML =
-      '<h1 class="su-title">ログイン・お客様登録</h1>' +
+    let news = false; try { news = localStorage.getItem(NEWS) === '1'; } catch (e) { /* なし */ }
+    root.innerHTML = '<div class="su-entry">' +
+      '<h1 class="sr-only">ログイン・お客様登録</h1>' +
       (m ? `<div class="notice su-me">${svg('user', 18)}<div><b>${esc(m.nick)}</b> さんとして、このブラウザに登録されています。` +
         ' <button type="button" class="link-btn" data-act="logout">登録情報を消す</button></div></div>' : '') +
-      '<div class="su-hub">' +
-      `<section class="panel su-box"><h2>${svg('user', 22)}会員の方</h2><p>メールアドレスとパスワードでログインします。</p>` +
-      '<a class="btn-outline su-btn" href="#login">ログインする</a></section>' +
-      `<section class="panel su-box su-new"><h2>${svg('plus', 22)}はじめての方</h2><p>登録は無料、1分ほどで終わります。個人・法人どちらでも登録できます。</p>` +
-      '<a class="btn-primary su-btn" href="#new">無料でお客様登録する</a>' +
-      '<ul class="su-perks">' + PERKS.map((p) => `<li>${svg(p[0], 20)}<div><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div></li>`).join('') + '</ul></section>' +
-      `<section class="panel su-box"><h2>${svg('ticket', 22)}登録せずに予約した方</h2><p>予約完了メールに書かれた「予約番号」と、予約時のメールアドレスで確認できます。</p>` +
-      '<form id="guestForm" novalidate>' +
+      '<div class="su-consent"><p>ルナトラベルのお客様IDで、ツアーの予約・相談・保存リストをご利用いただけます。' +
+      'お客様登録またはログインをもって、ルナトラベルの<a href="#">利用規約</a>・<a href="#">プライバシーポリシー</a>に同意したものとみなします。</p>' +
+      `<label class="su-news"><span>ルナトラベルからお知らせを受け取る</span><input type="checkbox" id="hubNews"${news ? ' checked' : ''}></label></div>` +
+
+      '<section class="su-sec"><h2>会員の方</h2>' +
+      '<a class="su-big su-big--line" href="#login">ルナトラベルIDでログイン</a></section>' +
+
+      '<section class="su-sec"><h2>はじめてご利用の方</h2>' +
+      '<p class="su-lead">ツアーのご予約・ご相談には、無料のお客様登録が必要です。<br>個人・法人どちらでも登録できます。</p>' +
+      '<a class="su-big su-big--fill" href="#new">お客様登録する</a>' +
+      '<div class="su-why"><h3>旅の準備がスムーズに</h3><ul>' +
+      PERKS.slice(0, 3).map((p) => `<li><span class="su-chk" aria-hidden="true"></span>${esc(p[1])}。${esc(p[2].split('。')[0])}</li>`).join('') +
+      '</ul></div></section>' +
+
+      '<section class="su-sec"><h2>ゲスト利用の方</h2>' +
+      '<p class="su-lead">ゲストログインには、<br>「予約番号」が必要です。</p>' +
+      '<a class="su-big su-big--line" href="#guest">ゲストログイン</a></section>' +
+      '</div>';
+    $('#hubNews').addEventListener('change', (e) => {
+      try { localStorage.setItem(NEWS, e.target.checked ? '1' : '0'); } catch (er) { /* なし */ }
+      A.toast(e.target.checked ? 'お知らせを受け取る設定にしました' : 'お知らせを受け取らない設定にしました');
+    });
+  }
+
+  /* ---------- ゲストログイン ---------- */
+  function renderGuest() {
+    A.setTitle('ゲストログイン');
+    root.innerHTML = crumbs('ゲストログイン') + '<div class="su-narrow"><h1 class="su-title">ゲストログイン</h1>' +
+      '<section class="panel"><form id="guestForm" novalidate>' + demoNote() +
+      '<p class="su-hint" style="margin-top:0">予約完了メールに書かれた「予約番号」と、予約時のメールアドレスを入力してください。</p>' +
       field('g-no', '予約番号', 'text', 'LT-123456', '', true) +
       field('g-mail', 'メールアドレス', 'email', 'example@example.com', 'email', true) +
-      '<button type="submit" class="btn-outline su-btn">予約を確認する</button></form></section>' +
-      '</div>' +
-      '<p class="su-small">ログイン・登録をもって、<a href="#">利用規約</a>と<a href="#">プライバシーポリシー</a>に同意いただいたものとします（見本のためリンク先はありません）。</p>';
+      '<button type="submit" class="btn-primary su-btn">予約を確認する</button>' +
+      '<p class="su-links"><a href="#login">会員の方はこちら</a><a href="#new">はじめての方（お客様登録）</a></p></form></section></div>';
     $('#guestForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!check($('#guestForm'))) return;
@@ -135,7 +158,7 @@
       AREAS.map((a) => `<label class="su-chip"><input type="checkbox" name="areas" value="${esc(a)}"><span>${esc(a)}</span></label>`).join('') + '</div></fieldset>' +
 
       '<div class="su-agree">' +
-      '<label class="agree"><input type="checkbox" id="n-news">新しいツアーやキャンペーンのお知らせをメールで受け取る</label>' +
+      '<label class="agree"><input type="checkbox" id="n-news"' + (localStorage.getItem('luna.news.v1') === '1' ? ' checked' : '') + '>新しいツアーやキャンペーンのお知らせをメールで受け取る</label>' +
       '<div class="field" data-field="terms"><label class="agree"><input type="checkbox" id="n-terms"><span><a href="#">利用規約</a>と<a href="#">プライバシーポリシー</a>に同意する<span class="req">必須</span></span></label><p class="err" role="alert"></p></div>' +
       '</div>' +
       '<button type="submit" class="btn-primary su-btn su-submit">登録する</button>' +
@@ -255,7 +278,7 @@
 
   function go() {
     const h = location.hash.replace('#', '');
-    if (h === 'new') renderNew(); else if (h === 'login') renderLogin(); else renderHub();
+    if (h === 'new') renderNew(); else if (h === 'login') renderLogin(); else if (h === 'guest') renderGuest(); else renderHub();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', go);
