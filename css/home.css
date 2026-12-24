@@ -1,0 +1,200 @@
+/* =========================================================
+   トップページ（1列型） home.html
+   ========================================================= */
+.hm { background: #f6f4f1; padding-bottom: 40px; }
+.hm-col { max-width: 720px; margin: 0 auto; padding: 0 24px; position: relative; }
+.hm-body { background: #fff; padding-top: 28px; padding-bottom: 20px; }
+
+/* ヒーロー */
+.hm-hero { position: relative; overflow: hidden; padding: 56px 0 40px; }
+.hm-hero-bg { position: absolute; inset: 0; }
+.hm-hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+.hm-hero-bg img.is-on { opacity: 1; }
+.hm-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.05) 45%, rgba(246,244,241,.9) 100%); }
+.hm-catch { color: #fff; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 30px; line-height: 1.6; font-weight: 600; letter-spacing: .04em; margin: 0 0 28px 6px; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.hm-switch { display: flex; background: #fff; border-radius: 999px; padding: 5px; box-shadow: 0 4px 16px rgba(0,0,0,.12); margin-bottom: 14px; }
+.hm-switch > * { flex: 1; text-align: center; padding: 13px 8px; border-radius: 999px; font-weight: 800; font-size: 16px; color: var(--brand-ink); text-decoration: none; background: none; border: 0; cursor: pointer; font-family: inherit; }
+.hm-switch .is-on { background: var(--brand); color: #fff; }
+.hm-search { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 6px 22px rgba(0,0,0,.12); }
+.hm-sform { position: relative; display: flex; align-items: center; gap: 10px; background: #f3f1ee; border-radius: 8px; padding: 0 14px; margin-bottom: 14px; }
+.hm-sform svg { color: #555; flex: none; }
+.hm-sform input { flex: 1; border: 0; background: none; height: 52px; font-size: 15px; font-family: inherit; outline: none; min-width: 0; }
+.hm-sform:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+.hm-sform .suggest { top: calc(100% + 6px); left: 0; right: 0; }
+.hm-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hm-pills a { background: var(--pill); color: var(--brand-ink); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.hm-pills a:hover { background: #ffe5c4; }
+.hm-req-link { display: block; text-align: center; border-top: 1px solid var(--line); margin: 18px -18px -4px; padding-top: 16px; color: var(--brand-ink); font-weight: 800; text-decoration: none; }
+
+/* ボタン */
+.hm-btn { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; max-width: 460px; min-height: 58px; margin: 26px auto 0; border-radius: 6px; font-size: 17px; font-weight: 800; line-height: 1.5; text-decoration: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 10px rgba(0,0,0,.08); padding: 8px 16px; }
+.hm-search .hm-btn { margin: 0; max-width: none; }
+.hm-btn--fill { background: var(--brand); color: #fff; border: 1.5px solid var(--brand); }
+.hm-btn--fill:hover { filter: brightness(.95); }
+.hm-btn--line { background: #fff; color: var(--brand-ink); border: 1.5px solid var(--brand-ink); }
+.hm-btn--line:hover { background: var(--pill); }
+.hm-textlink { display: block; text-align: center; margin-top: 16px; color: var(--brand-ink); font-weight: 700; }
+
+/* 見出し・文 */
+.hm-sec { padding: 40px 0 12px; }
+.hm-h2 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 24px; font-weight: 700; color: #2b2b2b; border-left: 4px solid var(--brand); padding: 2px 0 2px 14px; margin: 0 0 20px; line-height: 1.45; }
+.hm-h2 small { display: block; font-size: 15px; font-weight: 600; color: #555; }
+.hm-lead { font-size: 15px; line-height: 1.9; margin: 0 0 22px; }
+.hm-left { text-align: left; }
+.hm-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+/* セールバナー */
+.hm-sale { display: flex; align-items: center; gap: 16px; border-radius: 10px; padding: 18px 20px; color: #fff; text-decoration: none; background: radial-gradient(circle at 85% 30%, #ffb347 0 12%, transparent 13%), linear-gradient(120deg, #c25700, #f08300 60%, #e8452c); box-shadow: 0 6px 18px rgba(194,87,0,.25); }
+.hm-sale-y { font-size: 11px; font-weight: 800; letter-spacing: .1em; line-height: 1.3; border-right: 1px solid rgba(255,255,255,.5); padding-right: 14px; }
+.hm-sale-t { flex: 1; min-width: 0; }
+.hm-sale-t b { display: block; font-family: "Hiragino Mincho ProN", serif; font-size: 28px; letter-spacing: .08em; line-height: 1.2; }
+.hm-sale-t small { display: block; font-size: 11px; margin-top: 4px; opacity: .95; }
+.hm-sale-c { flex: none; width: 78px; height: 78px; border-radius: 50%; background: #fff3e3; color: #c25700; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; line-height: 1; }
+.hm-sale-c small { font-size: 10px; font-weight: 800; margin: 2px 0; }
+
+/* 体験談 */
+.hm-car .car-track { gap: 14px; padding: 4px 2px 14px; }
+.hm-rv { width: 250px; background: #fff; border-radius: 12px; box-shadow: 0 3px 14px rgba(0,0,0,.1); padding: 16px; display: flex; flex-direction: column; }
+.hm-rv-head { display: flex; gap: 10px; align-items: flex-start; }
+.hm-rv-head h3 { flex: 1; font-size: 16px; line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-rv-rate { flex: none; background: var(--brand); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 6px 8px; }
+.hm-rv-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; margin: 10px 0; color: #555; }
+.hm-rv-meta span { display: inline-flex; align-items: center; gap: 3px; }
+.hm-tag { background: var(--pill); color: var(--brand-ink); border-radius: 4px; padding: 2px 6px; font-weight: 700; font-size: 12px; }
+.hm-rv-tour { font-size: 13px; color: var(--brand-ink); font-weight: 700; text-decoration: none; margin-bottom: 8px; }
+.hm-rv-tour svg { flex: none; margin-top: 3px; }
+.hm-rv-tour { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-rv-text { font-size: 14px; line-height: 1.75; margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-rv-pic img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; display: block; }
+.hm-rv-foot { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 0; font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 12px; }
+.hm-rv-foot a { color: var(--brand-ink); font-weight: 800; display: inline-flex; align-items: center; gap: 2px; text-decoration: none; font-size: 13px; }
+
+/* ツアーカード */
+.hm-tours { display: grid; gap: 22px; }
+.hm-tc { position: relative; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 16px rgba(0,0,0,.1); }
+.hm-tc-pic { display: block; position: relative; }
+.hm-tc-pic img { width: 100%; height: 240px; object-fit: cover; display: block; }
+.hm-tc-pic::after { content: ""; position: absolute; inset: 0 0 50% 0; background: linear-gradient(180deg, rgba(0,0,0,.5), transparent); }
+.hm-tc-partner { position: absolute; z-index: 1; top: 14px; left: 14px; display: flex; gap: 10px; align-items: center; color: #fff; }
+.hm-tc-partner b { display: block; font-size: 17px; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.hm-tc-star { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; }
+.hm-tc-star small { font-weight: 400; }
+.hm-tc-star .stars svg { width: 13px; height: 13px; }
+.hm-tc-heart { position: absolute; top: 186px; right: 14px; z-index: 2; background: #fff; border-radius: 50%; width: 44px; height: 44px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.hm-tc-body { padding: 16px 18px 18px; }
+.hm-tc-where { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+.hm-flag { background: #333; color: #fff; font-size: 11px; border-radius: 3px; padding: 2px 5px; letter-spacing: .05em; }
+.hm-badge { margin-left: auto; background: var(--brand-ink); color: #fff; font-size: 12px; border-radius: 4px; padding: 4px 9px; }
+.hm-tc h3 { font-size: 17px; line-height: 1.6; margin: 0 0 12px; }
+.hm-tc h3 a { color: #222; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hm-tc-point { border: 1px solid #f3c48d; background: #fffaf3; border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--brand-ink); font-weight: 700; }
+.hm-tc-point span { display: inline-flex; align-items: center; gap: 4px; }
+.hm-tc-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; }
+.hm-tc-spec { display: flex; gap: 18px; }
+.hm-tc-spec > span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hm-tc-spec small { font-size: 12px; }
+.hm-tc-price { text-align: right; color: var(--brand-ink); }
+.hm-tc-price s { display: block; color: var(--muted); font-size: 13px; }
+.hm-tc-price b { font-size: 24px; font-weight: 800; }
+.hm-tc-price b small { font-size: 15px; }
+.hm-tc-price em { display: block; font-style: normal; font-size: 13px; font-weight: 700; }
+
+/* エリア */
+.hm-areas { display: grid; gap: 30px; }
+.hm-area { display: block; text-decoration: none; color: inherit; }
+.hm-area-pic { position: relative; display: block; border-radius: 8px; overflow: hidden; }
+.hm-area-pic img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform .4s; }
+.hm-area:hover .hm-area-pic img { transform: scale(1.03); }
+.hm-area-pic::after { content: ""; position: absolute; inset: 50% 0 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.hm-area-name, .hm-area-n { position: absolute; z-index: 1; bottom: 12px; color: #fff; }
+.hm-area-name { left: 16px; }
+.hm-area-name b { display: block; font-size: 28px; letter-spacing: .06em; line-height: 1.1; }
+.hm-area-name small { font-size: 12px; }
+.hm-area-n { right: 14px; text-align: right; }
+.hm-area-n b { display: block; font-size: 36px; font-weight: 300; line-height: 1; }
+.hm-area-n small { font-size: 12px; }
+.hm-area-text { display: block; font-size: 14px; line-height: 1.85; font-weight: 700; color: #333; margin-top: 12px; padding: 0 6px; }
+
+/* リクエスト */
+.hm-reqban { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+.hm-reqban img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.hm-reqban::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.3); }
+.hm-reqban-t { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.hm-reqban-t b { font-size: 46px; font-style: italic; font-weight: 900; letter-spacing: .02em; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.hm-reqban-t small { font-size: 14px; font-weight: 700; }
+
+/* パートナー */
+.hm-pt { width: 520px; max-width: 82vw; display: flex; gap: 18px; background: #fff; border-radius: 10px; box-shadow: 0 3px 14px rgba(0,0,0,.1); padding: 20px; }
+.hm-pt h3 { font-size: 17px; margin: 0 0 2px; }
+.hm-pt-area { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; margin: 0; }
+.hm-pt-rate { font-size: 13px; margin: 4px 0 6px; display: flex; align-items: center; gap: 4px; }
+.hm-pt-rate .stars svg { width: 13px; height: 13px; }
+.hm-pt-text { font-size: 13px; line-height: 1.7; margin: 0; }
+.hm-ava { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--t, var(--brand)); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.hm-ava.is-lg { width: 84px; height: 84px; font-size: 32px; }
+
+/* 流れ */
+.hm-flow { position: relative; background: linear-gradient(90deg, transparent 50%, #fdf3e6 50%, #fdf3e6 100%); border-radius: 10px; padding: 20px 14px 24px; }
+.hm-flow-who { display: grid; grid-template-columns: 1fr 1fr; text-align: center; margin-bottom: 16px; }
+.hm-flow-who span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.hm-flow-who .hm-ava { width: 64px; height: 64px; font-size: 24px; }
+.hm-flow-who b { color: var(--brand-ink); }
+.hm-flow-who small { font-size: 10px; letter-spacing: .1em; color: #888; }
+.hm-flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.hm-flow li > b, .hm-flow li .l, .hm-flow li .r { display: block; }
+.hm-flow li { text-align: center; }
+.hm-flow li.l, .hm-flow li.pair .l, .hm-flow li.pair .r, .hm-flow li.both { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); padding: 12px; }
+.hm-flow li.l { width: 46%; }
+.hm-flow li.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; background: none; box-shadow: none; padding: 0; }
+.hm-flow b { color: var(--brand-ink); font-size: 16px; }
+.hm-flow small { display: block; font-size: 12px; color: #555; margin-top: 2px; line-height: 1.5; }
+.hm-flow li.is-day small.en { color: var(--brand-ink); font-weight: 900; font-style: italic; font-size: 14px; }
+
+/* ルナトラベルとは */
+.hm-about { list-style: none; margin: 0; padding: 0; }
+.hm-about li { display: flex; align-items: center; gap: 18px; padding: 20px 8px; border-bottom: 1px solid var(--line); font-family: "Hiragino Mincho ProN", serif; font-size: 18px; font-weight: 700; line-height: 1.6; color: #2b2b2b; }
+.hm-ico { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--pill); color: var(--brand-ink); display: flex; align-items: center; justify-content: center; }
+
+/* よくある質問 */
+.hm-faq { margin: 0; }
+.hm-faq > div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.hm-faq dt, .hm-faq dd { display: flex; gap: 12px; font-size: 15px; line-height: 1.75; margin: 0; }
+.hm-faq dt::before, .hm-faq dd::before { flex: none; font-size: 20px; font-weight: 800; line-height: 1.3; }
+.hm-faq dt::before { content: "Q"; color: #2b2b2b; }
+.hm-faq dd { margin-top: 14px; display: block; padding-left: 28px; position: relative; }
+.hm-faq dd::before { content: "A"; color: var(--brand); position: absolute; left: 0; top: 0; }
+
+/* ガイド記事 */
+.hm-mag { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 10px; overflow: hidden; text-decoration: none; }
+.hm-mag img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.hm-mag::after { content: ""; position: absolute; inset: 0; background: rgba(194,87,0,.72); }
+.hm-mag-t { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.hm-mag-t small { background: #fff; color: var(--brand-ink); border-radius: 999px; padding: 3px 12px; font-weight: 800; font-size: 12px; }
+.hm-mag-t b { font-size: 38px; letter-spacing: .08em; margin: 6px 0 2px; }
+.hm-mag-t em { font-style: normal; font-size: 13px; font-weight: 700; }
+.hm-maglist { margin: 14px 0 0; padding-left: 20px; font-size: 14px; line-height: 2; }
+
+/* 関連サービス */
+.hm-rel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hm-rel a { text-decoration: none; color: #222; }
+.hm-rel img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
+.hm-rel b { display: block; font-size: 14px; margin-top: 6px; }
+
+@media (max-width: 600px) {
+  .hm-col { padding: 0 16px; }
+  .hm-hero { padding: 36px 0 28px; }
+  .hm-catch { font-size: 22px; }
+  .hm-switch > * { font-size: 14px; }
+  .hm-sale-t b { font-size: 20px; }
+  .hm-sale-y { display: none; }
+  .hm-tc-pic img { height: 200px; }
+  .hm-tc-heart { top: 146px; }
+  .hm-h2 { font-size: 21px; }
+  .hm-area-pic img, .hm-reqban img { height: 180px; }
+  .hm-reqban-t b { font-size: 36px; }
+  .hm-pt { flex-direction: column; align-items: center; text-align: center; }
+  .hm-pt-area, .hm-pt-rate { justify-content: center; }
+  .hm-mag img { height: 160px; }
+  .hm-mag-t b { font-size: 28px; }
+  .hm-about li { font-size: 16px; }
+}

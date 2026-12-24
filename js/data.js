@@ -490,6 +490,13 @@ window.SITE_DATA = {
       { label: 'リサーチツアー', href: 'corporate.html#research' },
       { label: '社員旅行', href: 'corporate.html#trip' }
     ] },
+    { title: 'パートナーの方', links: [
+      { label: 'パートナー募集（掲載のご案内）', href: 'partner.html' },
+      { label: 'パートナー登録', href: 'partner.html#profile' },
+      { label: 'ツアー・サービスを出品する', href: 'partner.html#new' },
+      { label: '出品一覧', href: 'partner.html#list' },
+      { label: 'トップページ（1列型・見本）', href: 'home.html' }
+    ] },
     { title: 'ご利用にあたって', links: ['プライバシーポリシー', '利用規約', '旅行業約款・登録票', '特定商取引法に基づく表記', 'キャンセルポリシー'] }
   ]
 };
