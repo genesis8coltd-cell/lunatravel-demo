@@ -18,9 +18,10 @@
   const yen = (n) => '¥' + Math.round(Number(n) || 0).toLocaleString('ja-JP');
 
   /* ---------- 選択肢 ---------- */
+  // 地域 → 国 → 都市・エリア（3段階）
   const AREA_TREE = [
-    { label: '日本', kids: [{ label: '北海道', region: 'JAPAN Hokkaido', kids: ['小樽', '札幌', 'ニセコ', '富良野・美瑛', '十勝・道東'] }] },
-    { label: 'アラブ首長国連邦', kids: [{ label: 'ドバイ', region: 'ドバイ', kids: ['ダウンタウン', 'オールドドバイ', 'ドバイ・マリーナ', 'パーム・ジュメイラ', 'ドバイ砂漠', '近郊・日帰り'] }] }
+    { label: 'アジア', kids: [{ label: '日本', kids: ['小樽', '札幌', 'ニセコ', '富良野・美瑛', '十勝・道東'] }] },
+    { label: '中東', kids: [{ label: 'アラブ首長国連邦', kids: ['ダウンタウン', 'オールドドバイ', 'ドバイ・マリーナ', 'パーム・ジュメイラ', 'ドバイ砂漠', '近郊・日帰り'] }] }
   ];
   const SPOTS = {
     '小樽': ['小樽運河', '堺町通り', '北一硝子', '天狗山', '小樽芸術村'], '札幌': ['大通公園', '時計台', '二条市場', '羊ヶ丘展望台', '定山渓温泉'],
@@ -47,7 +48,7 @@
   const DURS = ['指定なし', '30分', '1時間', '1.5時間', '2時間', '3時間', '4時間', '5時間', '6時間', '8時間', '10時間', '12時間', '1日', '2日間', '3日間以上'];
   const DUR_H = { '30分': 0.5, '1時間': 1, '1.5時間': 1.5, '2時間': 2, '3時間': 3, '4時間': 4, '5時間': 5, '6時間': 6, '8時間': 8, '10時間': 10, '12時間': 12, '1日': 24, '2日間': 48, '3日間以上': 72 };
   const UNITS = ['1人あたり', '1組あたり', '1台あたり', '1件あたり'];
-  const TIMES = (() => { const o = []; for (let h = 0; h < 24; h++) { o.push(h + ':00'); o.push(h + ':30'); } return o; })();
+  const TIMES = (() => { const o = []; for (let h = 0; h < 24; h++) ['00', '15', '30', '45'].forEach((m) => o.push(h + ':' + m)); return o; })();
   const DESC_PH = '例：\n\n■どんな体験ができるか（概要）\n\n■このプランならではの理由・魅力\n\n■こんな方におすすめ\n\n■訪れる場所・スポット\n\n■移動の方法（車・徒歩・公共交通など）\n\n■送迎のあり／なし（あれば詳しく）';
   const NOTE_PH = '例）【料金に含まれるもの】\nプランの作成費、当日のアテンド料\n【料金に含まれないもの】\n交通費、飲食代、入場料\n\n※食事の時間はガイドが同席しない場合があります。';
   const MAX = { photos: 20, plans: 10, faq: 5, tags: 10, points: 3, prices: 5, course: 20, cancel: 5 };
@@ -118,9 +119,9 @@
   function areaInput() {
     const c = AREA_TREE.filter((x) => x.label === d.country)[0];
     const p = c && c.kids.filter((x) => x.label === d.pref)[0];
-    return `<select id="f-country" aria-label="国">${opts(AREA_TREE.map((x) => x.label), d.country, '（選択してください）')}</select>
-      <select id="f-pref" aria-label="地域"${c ? '' : ' disabled'}>${c ? opts(c.kids.map((x) => x.label), d.pref, '（選択してください）') : '<option></option>'}</select>
-      <select id="f-area" aria-label="エリア"${p ? '' : ' disabled'}>${p ? opts(p.kids, d.area, '（選択してください）') : '<option></option>'}</select>`;
+    return `<select id="f-country" aria-label="地域">${opts(AREA_TREE.map((x) => x.label), d.country, '（選択してください）')}</select>
+      <select id="f-pref" aria-label="国"${c ? '' : ' disabled'}>${c ? opts(c.kids.map((x) => x.label), d.pref, '（選択してください）') : '<option></option>'}</select>
+      <select id="f-area" aria-label="都市・エリア"${p ? '' : ' disabled'}>${p ? opts(p.kids, d.area, '（選択してください）') : '<option></option>'}</select>`;
   }
   function catInput() {
     const c = CAT_TREE.filter((x) => x[0] === d.cat1)[0];
@@ -138,7 +139,7 @@
   }
   function spotsInput() {
     const list = SPOTS[d.area] || [];
-    return (d.area ? `<div class="sl-chips">${list.map((s) => `<label class="sl-chip"><input type="checkbox" data-spot value="${esc(s)}"${d.spots.indexOf(s) >= 0 ? ' checked' : ''}><span>${esc(s)}</span></label>`).join('')}</div>` : '<p class="sl-box">エリアを選択してください</p>') +
+    return (d.area && !list.length ? '<p class="sl-box">このエリアには、登録済みの観光スポットがまだありません。</p>' : d.area ? `<div class="sl-chips">${list.map((s) => `<label class="sl-chip"><input type="checkbox" data-spot value="${esc(s)}"${d.spots.indexOf(s) >= 0 ? ' checked' : ''}><span>${esc(s)}</span></label>`).join('')}</div>` : '<p class="sl-box">エリアを選択してください</p>') +
       '<button type="button" class="sl-more" data-act="spotreq">観光スポット追加の申請' + svg('chevR', 16) + '</button>';
   }
   function tagsInput() {
@@ -179,8 +180,8 @@
   function drawFoot() {
     const el = $('#slFoot'); if (!el) return;
     const pr = firstPrice(), u = (d.plans[0].unit || '').replace('あたり', '');
-    el.innerHTML = `<div class="sl-sum"><div><span>販売価格（${esc(d.plans[0].name || '基本プラン')}${u ? '・' + esc(u) : ''}）</span><b>${yen(pr)}</b></div>
-      <div class="is-profit"><span>販売利益（手数料${FEE * 100}%を引いた額・仮）</span><b>${yen(pr - Math.round(pr * FEE))}</b></div></div>
+    el.innerHTML = `<div class="sl-sum"><div><span>販売価格（${esc(d.plans[0].name || '基本プラン')}：${yen(pr)}${u ? '/' + esc(u.replace(/^1/, '')) : ''}）</span><b>${yen(pr)}</b></div>
+      <div class="is-profit"><span>販売利益（${esc(d.plans[0].name || '基本プラン')}：${yen(pr - Math.round(pr * FEE))}）</span><b>${yen(pr - Math.round(pr * FEE))}</b></div></div>
       <div class="sl-foot-btns"><button type="button" class="sl-btn sl-btn--line" data-act="draft">下書き保存</button><button type="button" class="sl-btn sl-btn--fill" data-act="confirm">出品内容を確認する</button></div>`;
   }
 
@@ -399,7 +400,7 @@
     const add = t.dataset.padd;
     if (add === 'point' && p.points.length < MAX.points) p.points.push({ img: '', text: '' });
     else if (add === 'price' && p.prices.length < MAX.prices) p.prices.push({ label: '', price: '' });
-    else if (add === 'course' && p.course.length < MAX.course) { const last = p.course[p.course.length - 1]; const ix = TIMES.indexOf(last ? last.time : '9:00'); p.course.push({ time: TIMES[Math.min(TIMES.length - 1, ix + 2)], title: '', text: '', img: '' }); }
+    else if (add === 'course' && p.course.length < MAX.course) { const last = p.course[p.course.length - 1]; const ix = TIMES.indexOf(last ? last.time : '9:00'); p.course.push({ time: TIMES[Math.min(TIMES.length - 1, ix + 4)], title: '', text: '', img: '' }); }
     else if (t.dataset.delPoint != null) p.points.splice(+t.dataset.delPoint, 1);
     else if (t.dataset.delPrice != null) p.prices.splice(+t.dataset.delPrice, 1);
     else if (t.dataset.delCourse != null) p.course.splice(+t.dataset.delCourse, 1);
@@ -422,7 +423,7 @@
       <div class="sl-confirm">
         <aside><p class="sl-hint">お客様に見える表示</p>
           <article class="hm-tc"><span class="hm-tc-pic"><img src="${esc(d.photos[0] || A.pic(a, 680, 360))}" alt=""><span class="hm-tc-partner"><span class="hm-ava" style="--t:#2f6f9f">${esc((ctx.partnerName || '？').slice(0, 1))}</span><span><b>${esc(ctx.partnerName)}</b><span class="hm-tc-star">新着</span></span></span></span>
-            <div class="hm-tc-body"><p class="hm-tc-where"><span class="hm-flag">${d.country === '日本' ? 'JPN' : 'ARE'}</span>${svg('pin', 16)}${esc(d.area)}${d.type !== 'タイプなし' ? `<span class="hm-badge">${esc(d.type)}</span>` : ''}</p>
+            <div class="hm-tc-body"><p class="hm-tc-where"><span class="hm-flag">${d.pref === '日本' ? 'JPN' : 'ARE'}</span>${svg('pin', 16)}${esc(d.area)}${d.type !== 'タイプなし' ? `<span class="hm-badge">${esc(d.type)}</span>` : ''}</p>
               <h3><a>${esc(d.name)}</a></h3>
               <div class="hm-tc-foot"><span class="hm-tc-spec"><span>${svg('clock', 18)}<small>${esc(p0.dur)}</small></span><span>${svg('people', 18)}<small>${p0.min || p0.max ? (p0.min || 1) + '〜' + (p0.max || '') + '人' : '人数自由'}</small></span></span>
               <span class="hm-tc-price"><b>${yen(pr)}<small>/${esc((p0.unit || '').replace('1', '').replace('あたり', ''))}</small></b></span></div></div></article>
@@ -470,7 +471,7 @@
     const price = +(p.prices[0] || {}).price || 0;
     const per = p.unit === '1人あたり' ? price : Math.round(price / Math.max(1, +p.max || 1));
     const tags = [].concat(v.type === 'プライベート' ? ['貸切'] : [], autoTags(v).filter((x) => x !== '貸切' && x !== '相乗り').slice(0, 3));
-    const isHok = v.country === '日本';
+    const isHok = v.pref === '日本';
     const a = { id: id, title: v.name || '（タイトル未入力）', area: v.area || (isHok ? '小樽' : 'ダウンタウン'), cat: catKey(v), price: per, from: p.unit !== '1人あたり', rate: 4.5, count: 0,
       dur: DUR_H[p.dur] || 2, tags: tags, scene: SCENE[catKey(v)] || 'city', registered: true, partner: partner || '', created: new Date().toISOString().slice(0, 10) };
     if (isHok) a.place = 'JAPAN Hokkaido';
