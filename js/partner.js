@@ -17,12 +17,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { A.toast('保存できませんでした（写真が大きすぎる可能性があります）'); return false; } };
 
   const AREAS = D.regions.map((r) => ({ label: r.label, areas: r.areas }));
-  const isHok = (area) => AREAS[0].areas.indexOf(area) >= 0;
-  const CATS = D.categories.filter((c) => c.key !== 'flyingdress' || true);
-  const SCENE = { desert: 'desert', snow: 'mountain', balloon: 'balloon', cruise: 'night', flyingdress: 'dress', photo: 'city', restaurant: 'city', spa: 'mountain', culture: 'city', business: 'tower', transfer: 'tower', ticket: 'tower', event: 'city', activity: 'mountain', tour: 'city' };
   const LANGS = ['日本語', '英語', '中国語', 'アラビア語'];
-  const WEEK = ['日', '月', '火', '水', '木', '金', '土'];
-  const yenNum = (n) => '¥' + Math.round(Number(n) || 0).toLocaleString('ja-JP');
 
   /* =========================================================
      案内
@@ -155,10 +150,8 @@
   }
 
   /* =========================================================
-     出品フォーム
+     出品フォーム（中身は js/sell.js）
      ========================================================= */
-  let photos = [];   // dataURL
-  let editId = null;
   function renderNew() {
     A.setTitle('ツアー・サービスを出品する');
     if (!db.profile) {
@@ -166,184 +159,29 @@
       return;
     }
     const q = new URLSearchParams(location.hash.split('?')[1] || '');
-    editId = q.get('id');
-    const it = db.items.filter((x) => x.id === editId)[0] || { kind: 'プライベート', unit: 'group', langs: ['日本語'], days: [0, 1, 2, 3, 4, 5, 6], plan: [['09:00', 'ホテルにお迎え'], ['', '']], min: 1, max: 4, dur: 4, area: db.profile.areas[0] || '小樽' };
-    photos = (it.photos || []).slice();
-    root.innerHTML = crumbs(editId ? '出品内容の編集' : '出品') + `<div class="pt-wide">
-      <h1 class="su-title">${editId ? '出品内容の編集' : 'ツアー・サービスを出品する'}</h1>
-      <div class="pt-grid">
-      <form id="sellForm" novalidate>${demoNote()}
-        <section class="panel"><h2>1. 基本情報</h2>
-          <div class="field"><label for="s-cat">カテゴリー<span class="req">必須</span></label><select id="s-cat" required>${'<option value="">選んでください</option>' + CATS.map((c) => `<option value="${c.key}"${it.cat === c.key ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select><p class="err" role="alert"></p></div>
-          ${field('s-title', 'プランのタイトル', it.title, '例：【小樽】運河クルーズと堺町通り散策 半日ツアー＜日本語ガイド＞', true, '地名・内容・特徴が伝わるように。80文字まで', 'text', 80)}
-          ${field('s-catch', 'キャッチコピー', it.catch, '例：【4名様まで同額】日本語ガイドの貸切ツアー', false, '一覧のカードに表示されます。40文字まで', 'text', 40)}
-          <div class="field"><label for="s-area">開催エリア<span class="req">必須</span></label><select id="s-area">${AREAS.map((r) => `<optgroup label="${esc(r.label)}">${r.areas.map((a) => `<option${it.area === a ? ' selected' : ''}>${esc(a)}</option>`).join('')}</optgroup>`).join('')}</select></div>
-          <div class="field"><span class="label">催行の形<span class="req">必須</span></span>
-            <div class="pt-seg">${[['プライベート', 'プライベート（貸切）'], ['相乗り', '相乗り（ほかの参加者と一緒）']].map((k) => `<label><input type="radio" name="kind" value="${k[0]}"${it.kind === k[0] ? ' checked' : ''}><span>${k[1]}</span></label>`).join('')}</div></div>
-          <div class="pt-row3">
-            <div class="field"><label for="s-dur">所要時間（時間）<span class="req">必須</span></label><input type="number" id="s-dur" min="0.5" max="240" step="0.5" value="${esc(it.dur)}" required><p class="err" role="alert"></p></div>
-            <div class="field"><label for="s-min">最少人数</label><input type="number" id="s-min" min="1" max="99" value="${esc(it.min)}"></div>
-            <div class="field"><label for="s-max">最大人数</label><input type="number" id="s-max" min="1" max="99" value="${esc(it.max)}"><p class="err" role="alert"></p></div>
-          </div>
-        </section>
-
-        <section class="panel"><h2>2. 料金</h2>
-          <div class="field"><span class="label">料金の単位<span class="req">必須</span></span>
-            <div class="pt-seg">${[['group', '1組あたり'], ['person', '1人あたり']].map((k) => `<label><input type="radio" name="unit" value="${k[0]}"${it.unit === k[0] ? ' checked' : ''}><span>${k[1]}</span></label>`).join('')}</div></div>
-          <div class="field"><label for="s-price">販売価格（税込・円）<span class="req">必須</span></label><input type="number" id="s-price" min="500" step="100" value="${esc(it.price || '')}" placeholder="21500" required><p class="err" role="alert"></p></div>
-          <div class="pt-calc" id="calc"></div>
-          ${area('s-inc', '料金に含まれるもの', it.inc, '例：日本語ガイド料、専用車、ホテル送迎、入場料')}
-          ${area('s-exc', '料金に含まれないもの', it.exc, '例：昼食代、個人的な飲食代、チップ')}
-        </section>
-
-        <section class="panel"><h2>3. 内容</h2>
-          ${area('s-desc', 'プランの説明', it.desc, '見どころ・おすすめの人・当日の雰囲気などを具体的に書いてください', true, 1000)}
-          <div class="field"><span class="label">行程</span><div id="plan">${(it.plan || []).map(planRow).join('')}</div>
-            <button type="button" class="link-btn" id="addPlan">${svg('plus', 16)}行程を追加</button></div>
-          <div class="field"><span class="label">含まれるサービス</span><div class="pt-chips">${['送迎付き', '食事付き', '入場料込み', '写真データ付き', '空港発着OK'].map((t) => chk('opts', t, (it.opts || []).indexOf(t) >= 0)).join('')}</div></div>
-          <div class="field"><span class="label">対応言語</span><div class="pt-chips">${LANGS.map((l) => chk('langs', l, (it.langs || []).indexOf(l) >= 0)).join('')}</div></div>
-          ${field('s-meet', '集合場所', it.meet, '例：小樽駅 改札前／宿泊ホテルのロビー', false)}
-        </section>
-
-        <section class="panel"><h2>4. 写真</h2>
-          <p class="su-hint" style="margin-top:0">1枚目が一覧の写真になります。最大5枚。横長の写真がおすすめです。</p>
-          <div class="pt-photos" id="photos"></div>
-          <label class="hm-btn hm-btn--line pt-file">写真を追加<input type="file" accept="image/*" id="s-photo" multiple></label>
-        </section>
-
-        <section class="panel"><h2>5. 予約の条件</h2>
-          <div class="field"><span class="label">催行する曜日</span><div class="pt-chips">${WEEK.map((w, i) => chk('days', String(i), (it.days || []).indexOf(i) >= 0, w)).join('')}</div></div>
-          <div class="pt-row2">
-            <div class="field"><label for="s-dead">予約の締め切り</label><select id="s-dead">${['前日まで', '2日前まで', '3日前まで', '7日前まで'].map((d) => `<option${it.dead === d ? ' selected' : ''}>${d}</option>`).join('')}</select></div>
-            <div class="field"><label for="s-cancel">キャンセル規定</label><select id="s-cancel">${['標準（3日前から有料）', 'ゆるやか（前日から有料）', 'きびしめ（7日前から有料）'].map((d) => `<option${it.cancel === d ? ' selected' : ''}>${d}</option>`).join('')}</select></div>
-          </div>
-        </section>
-
-        <label class="agree pt-agree"><input type="checkbox" id="s-agree">出品ガイドラインを確認し、内容に誤りがないことを確認しました（見本）</label><p class="err" id="sAgreeErr" role="alert"></p>
-        <div class="pt-actions">
-          <button type="button" class="hm-btn hm-btn--line" id="draftBtn">下書き保存</button>
-          <button type="submit" class="hm-btn hm-btn--fill">審査に出す</button>
-        </div>
-      </form>
-
-      <aside class="pt-preview" aria-label="プレビュー"><p class="pt-sub">旅行者に見える表示（プレビュー）</p><div id="preview"></div></aside>
-      </div></div>`;
-    drawPhotos();
-    bindSell();
-    preview();
-  }
-
-  const planRow = (r) => `<div class="pt-plan"><input type="text" value="${esc(r[0] || '')}" placeholder="09:00" aria-label="時刻"><input type="text" value="${esc(r[1] || '')}" placeholder="内容（例：小樽運河クルーズ）" aria-label="行程の内容"><button type="button" class="pt-x" data-del-plan aria-label="この行程を消す">${svg('close', 16)}</button></div>`;
-
-  function drawPhotos() {
-    $('#photos').innerHTML = photos.length ? photos.map((p, i) => `<figure><img src="${p}" alt="写真${i + 1}">${i === 0 ? '<span>メイン</span>' : ''}<button type="button" class="pt-x" data-del-photo="${i}" aria-label="写真${i + 1}を消す">${svg('close', 14)}</button></figure>`).join('')
-      : '<p class="pt-nophoto">まだ写真がありません。写真がない場合は、カテゴリーに合った見本の写真を表示します。</p>';
-  }
-
-  function read() {
-    const f = $('#sellForm');
-    return {
-      cat: $('#s-cat').value, title: $('#s-title').value.trim(), catch: $('#s-catch').value.trim(), area: $('#s-area').value,
-      kind: ($('input[name=kind]:checked', f) || {}).value, dur: +$('#s-dur').value || 0, min: +$('#s-min').value || 1, max: +$('#s-max').value || 1,
-      unit: ($('input[name=unit]:checked', f) || {}).value, price: +$('#s-price').value || 0, inc: $('#s-inc').value.trim(), exc: $('#s-exc').value.trim(),
-      desc: $('#s-desc').value.trim(), plan: $$('.pt-plan', f).map((r) => [$$('input', r)[0].value.trim(), $$('input', r)[1].value.trim()]).filter((r) => r[0] || r[1]),
-      opts: $$('input[name=opts]:checked', f).map((i) => i.value), langs: $$('input[name=langs]:checked', f).map((i) => i.value), meet: $('#s-meet').value.trim(),
-      days: $$('input[name=days]:checked', f).map((i) => +i.value), dead: $('#s-dead').value, cancel: $('#s-cancel').value, photos: photos.slice()
-    };
-  }
-
-  function toActivity(v, id) {
-    const per = v.unit === 'group' ? Math.round(v.price / Math.max(1, v.max)) : v.price;
-    const tags = [].concat(v.kind === 'プライベート' ? ['貸切'] : [], v.langs.indexOf('日本語') >= 0 ? ['日本語対応あり'] : [], v.opts.filter((o) => o === '送迎付き' || o === '食事付き'));
-    const a = { id: id, title: v.title || '（タイトル未入力）', area: v.area, cat: v.cat || 'tour', price: per, from: v.unit === 'group', rate: 4.5, count: 0, dur: v.dur || 1, tags: tags,
-      scene: SCENE[v.cat] || 'city', registered: true, partner: db.profile ? db.profile.name : '', days: v.days, created: new Date().toISOString().slice(0, 10) };
-    if (isHok(v.area)) a.place = 'JAPAN Hokkaido';
-    if (v.photos[0]) a.img = v.photos[0];
-    return a;
-  }
-
-  function preview() {
-    const v = read(), a = toActivity(v, 'preview');
-    const total = v.unit === 'group';
-    const pic = v.photos[0] || A.pic(a, 680, 360);
-    $('#preview').innerHTML = `<article class="hm-tc">
-      <span class="hm-tc-pic"><img src="${esc(pic)}" alt="">
-        <span class="hm-tc-partner"><span class="hm-ava" style="--t:#2f6f9f">${esc((db.profile.name || '？').slice(0, 1))}</span><span><b>${esc(db.profile.name)}</b><span class="hm-tc-star">新着</span></span></span></span>
-      <div class="hm-tc-body">
-        <p class="hm-tc-where"><span class="hm-flag">${isHok(v.area) ? 'JPN' : 'ARE'}</span>${svg('pin', 16)}${esc(v.area)}<span class="hm-badge">${esc(v.kind || '')}</span></p>
-        <h3><a>${esc(a.title)}</a></h3>
-        ${v.catch ? `<div class="hm-tc-point"><span>${esc(v.catch)}</span></div>` : ''}
-        <div class="hm-tc-foot">
-          <span class="hm-tc-spec"><span>${svg('clock', 18)}<small>${v.dur || '-'}h</small></span><span>${svg('people', 18)}<small>${v.min}〜${v.max}人</small></span></span>
-          <span class="hm-tc-price"><b>${yenNum(v.price)}<small>${total ? '/組' : '/人'}</small></b>${total && v.max > 1 && v.price ? `<em>${v.max}名で利用の場合${yenNum(v.price / v.max)}/人</em>` : ''}</span>
-        </div>
-      </div></article>
-      <ul class="pt-pv-meta">${a.tags.map((t) => `<li>${svg('check', 14)}${esc(t)}</li>`).join('')}${v.days.length && v.days.length < 7 ? `<li>${svg('calendar', 14)}${v.days.map((d) => WEEK[d]).join('・')}曜日に催行</li>` : ''}</ul>`;
-    const fee = Math.round(v.price * FEE);
-    $('#calc').innerHTML = v.price ? `<div><span>販売価格</span><b>${yenNum(v.price)}</b></div><div><span>販売手数料（仮 ${FEE * 100}%）</span><b>−${yenNum(fee)}</b></div><div class="is-sum"><span>お受け取り額の目安</span><b>${yenNum(v.price - fee)}</b></div>` : '<p class="su-hint">価格を入れると、お受け取り額の目安を表示します。</p>';
-  }
-
-  function bindSell() {
-    const f = $('#sellForm');
-    f.addEventListener('input', preview);
-    f.addEventListener('change', preview);
-    $('#addPlan').addEventListener('click', () => { $('#plan').insertAdjacentHTML('beforeend', planRow(['', ''])); $$('.pt-plan input', f).slice(-2)[0].focus(); });
-    f.addEventListener('click', (e) => {
-      const d = e.target.closest('[data-del-plan]'); if (d) { d.closest('.pt-plan').remove(); preview(); return; }
-      const p = e.target.closest('[data-del-photo]'); if (p) { photos.splice(+p.dataset.delPhoto, 1); drawPhotos(); preview(); }
-    });
-    $('#s-photo').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 5 - photos.length);
-      if (!files.length) { A.toast('写真は5枚までです'); return; }
-      let left = files.length;
-      files.forEach((file) => shrink(file, (url) => { if (url) photos.push(url); if (--left === 0) { drawPhotos(); preview(); } }));
-      e.target.value = '';
-    });
-    $('#draftBtn').addEventListener('click', () => store('下書き'));
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let ok = checkReq(f);
-      const v = read();
-      if (v.max < v.min) { mark($('#s-max').closest('.field'), '最少人数以上にしてください'); ok = false; }
-      if (v.price && v.price < 500) { mark($('#s-price').closest('.field'), '500円以上で入力してください'); ok = false; }
-      const ag = $('#s-agree').checked; $('#sAgreeErr').textContent = ag ? '' : '確認のチェックが必要です'; if (!ag) ok = false;
-      if (!ok) { const er = $('.is-error, #sAgreeErr:not(:empty)', f); if (er) er.scrollIntoView({ block: 'center', behavior: A.reduceMotion ? 'auto' : 'smooth' }); return; }
-      store('審査中');
+    const id = q.get('id');
+    const item = db.items.filter((x) => x.id === id)[0] || null;
+    window.PartnerSell.render(root, {
+      item: item, items: db.items, partnerName: db.profile.name, crumbs: crumbs, demoNote: demoNote,
+      active: () => location.hash.indexOf('#new') === 0,
+      store: (draft, status) => store(draft, status, item)
     });
   }
-
-  function store(status) {
-    const v = read();
-    if (status === '下書き' && !v.title) { mark($('#s-title').closest('.field'), '下書きにもタイトルが必要です'); $('#s-title').focus(); return; }
-    const old = db.items.filter((x) => x.id === editId)[0];
-    const item = Object.assign({}, v, { id: old ? old.id : 'p' + Date.now().toString(36), status: status, updated: new Date().toISOString().slice(0, 10) });
+  function store(draft, status, old) {
+    if (status === '下書き' && !draft.name.trim()) { A.toast('下書きにもツアー・サービス名が必要です'); const n = $('#f-name'); if (n) { n.focus(); n.scrollIntoView({ block: 'center' }); } return; }
+    const item = Object.assign({}, JSON.parse(JSON.stringify(draft)), { id: old ? old.id : 'p' + Date.now().toString(36), status: status, updated: new Date().toISOString().slice(0, 10) });
     if (old) db.items = db.items.map((x) => (x.id === old.id ? item : x)); else db.items.unshift(item);
     if (old && old.status === '掲載中') unpublish(old.id);   // 掲載中を直したら、もう一度審査
     if (!save()) return;
     A.toast(status === '下書き' ? '下書きを保存しました' : '審査に出しました。結果はメールでお知らせします（見本）');
     location.hash = '#list';
   }
-
-  function shrink(file, done) {
-    const fr = new FileReader();
-    fr.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const W = 900, s = Math.min(1, W / img.width), c = document.createElement('canvas');
-        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        done(c.toDataURL('image/jpeg', 0.75));
-      };
-      img.onerror = () => done('');
-      img.src = fr.result;
-    };
-    fr.onerror = () => done('');
-    fr.readAsDataURL(file);
-  }
+  const toActivity = (it, id) => window.PartnerSell.toActivity(it, id, db.profile ? db.profile.name : '');
 
   /* =========================================================
      出品一覧
      ========================================================= */
+  const sm = (it) => window.PartnerSell.summary(it);
   function renderList() {
     A.setTitle('出品一覧');
     if (!db.profile) { location.hash = '#profile'; return; }
@@ -352,9 +190,9 @@
       <div class="notice">${svg('info', 18)}<div><b>${esc(db.profile.name)}</b>（${db.profile.kind === 'corp' ? '法人' : '個人'}）｜活動エリア：${esc(db.profile.areas.join('・'))}　<a href="#profile">登録内容を変える</a><br>
       見本では「審査OK（見本）」を押すと掲載中になり、お客様向けの一覧・詳細ページに表示されます（このブラウザだけ）。</div></div>
       ${db.items.length ? `<ul class="pt-items">${db.items.map((it) => `<li>
-          <img src="${esc(it.photos && it.photos[0] ? it.photos[0] : A.pic(toActivity(it, it.id), 240, 160))}" alt="">
-          <div class="pt-it-body"><span class="pt-st ${st(it.status)}">${esc(it.status)}</span><b>${esc(it.title || '（タイトル未入力）')}</b>
-            <small>${esc(it.area)}｜${esc(it.kind || '')}｜${yenNum(it.price)}${it.unit === 'group' ? '/組' : '/人'}｜更新 ${esc(it.updated || '')}</small></div>
+          <img src="${esc(sm(it).photo || A.pic(toActivity(it, it.id), 240, 160))}" alt="">
+          <div class="pt-it-body"><span class="pt-st ${st(it.status)}">${esc(it.status)}</span><b>${esc(sm(it).title)}</b>
+            <small>${esc(sm(it).area)}｜${esc(sm(it).type)}｜${esc(sm(it).price)}｜プラン${sm(it).plans}件｜更新 ${esc(it.updated || '')}</small></div>
           <div class="pt-it-act">
             <a class="btn-outline" href="#new?id=${esc(it.id)}">編集</a>
             ${it.status === '審査中' ? `<button type="button" class="btn-primary" data-approve="${esc(it.id)}">審査OK（見本）</button>` : ''}
