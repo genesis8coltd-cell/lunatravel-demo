@@ -39,7 +39,7 @@
         <div class="mp-areas"><p>現地のサービスを探す</p>${A.D.regions.map((r) => `<a href="${A.url.list({ area: r.areas[0] })}">${esc(r.label)}<small>(${r.areas.length}エリア)</small>${svg('chevR', 14)}</a>`).join('')}</div>
         <nav class="mp-settings">${SETTINGS.map((s) => `<a href="${s[0] ? '#' + s[0] : 'partner.html#top'}"${!s[0] ? ' data-lp' : ''}>${s[1]}</a>`).join('')}<a href="#" data-logout>ログアウト（見本）</a></nav>
       </aside>
-      <section class="mp-main">${body}</section>
+      <section class="mp-main">${!ctx.db.profile && view !== 'profile' ? `<div class="mp-warn mp-needpf"><b>パートナーのプロフィールがまだ登録されていません。</b>出品や振込申請の前に、<a href="#profile">プロフィールを登録</a>してください（見本）。</div>` : ''}${body}</section>
     </div>`;
   }
   const head = (count, label, sorts) => `<div class="mp-head"><b>${count}件</b><div>${(sorts || []).map((s) => `<button type="button" class="mp-sort${s[1] ? ' is-on' : ''}" data-sort="${esc(s[0])}">${esc(s[0])}</button>`).join('')}</div></div>${label ? `<p class="mp-sub">${label}</p>` : ''}`;
@@ -153,7 +153,7 @@
     return `<div class="mp-pay">
       <div class="mp-warn"><b>振込先の口座が登録されていません。</b>口座の登録は、正式なご契約のあとにご案内します（見本のため登録できません）。</div>
       <h2 class="mp-h3">振込申請できる金額</h2>
-      <dl class="mp-paydl"><div><dt>売上合計</dt><dd>${yen(sales)}</dd></div><div><dt>成約手数料合計（${FEE * 100}%・仮）</dt><dd class="is-red">-${yen(sales * FEE)}</dd></div><div><dt>宿泊の販売利益</dt><dd>${yen(0)}</dd></div></dl>
+      <dl class="mp-paydl"><div><dt>売上合計</dt><dd>${yen(sales)}</dd></div><div><dt>成約手数料合計（${FEE * 100}%・仮）</dt><dd class="is-red">${sales ? "-" : ""}${yen(sales * FEE)}</dd></div><div><dt>宿泊の販売利益</dt><dd>${yen(0)}</dd></div></dl>
       <div class="mp-paytotal"><span>入金額合計</span><b>${yen(sales - sales * FEE)}</b></div>
       <button type="button" class="mp-btn mp-btn--fill" disabled>振込申請に進む</button>
       <p class="mp-note">※振込の日程は、ご契約時にお知らせします。<br>※振込には別途、振込手数料がかかります（仮）。<br>※いま掲載中の出品：${live.length}件</p></div>${empty('振込申請の履歴はありません。')}`;

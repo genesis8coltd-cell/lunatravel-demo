@@ -175,7 +175,6 @@
     const h = location.hash.replace('#', '').split('?')[0];
     if (h === 'new') renderNew();
     else if (window.PartnerMy.views.indexOf(h) >= 0) {
-      if (!db.profile && h !== 'profile') { location.hash = '#profile'; return; }
       window.PartnerMy.render(h, { root: root, db: db, save: save, publish: publish, unpublish: unpublish, crumbs: crumbs });
     } else renderLp();
     window.scrollTo(0, 0);
