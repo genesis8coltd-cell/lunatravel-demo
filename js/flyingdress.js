@@ -16,9 +16,9 @@
    * photo は photos.js の写真（ファイル名）。自前の写真にするときは img: 'images/xxx.jpg' を書きます。
    */
   const SPOTS = [
-    { key: 'dune', name: '赤い砂丘', ids: ['a002', 'a019'], scene: 'dress', photo: 'dress-figure-dune-ridge', text: '赤い砂丘と夕日を背景にした、定番の砂漠ロケーション。' },
-    { key: 'road', name: '砂漠の一本道', ids: ['a020'], scene: 'dress', photo: 'dress-red-road-far', text: '砂丘のあいだをまっすぐ伸びる道で、奥行きのある一枚を。' },
-    { key: 'plain', name: '広い砂の平原', ids: ['a021'], scene: 'dress', photo: 'dress-figure-wide-dunes', text: 'まわりに何もない広い砂漠。ペアやご家族での撮影に。' }
+    { key: 'dune', name: '赤い砂丘', ids: ['a002', 'a019'], scene: 'dress', img: 'images/fd/red-back.jpg', text: '赤い砂丘と夕日を背景にした、定番の砂漠ロケーション。' },
+    { key: 'road', name: '砂漠の一本道', ids: ['a020'], scene: 'dress', img: 'images/fd/red-wave.jpg', text: '砂丘のあいだをまっすぐ伸びる道で、奥行きのある一枚を。' },
+    { key: 'plain', name: '広い砂の平原', ids: ['a021'], scene: 'dress', img: 'images/fd/group.jpg', text: 'まわりに何もない広い砂漠。ペアやご家族での撮影に。' }
   ];
 
   A.setTitle(C.catLabel[CAT] || 'フライングドレス');
@@ -63,4 +63,16 @@
   showPlans('');
 
   A.initFaq($('#faqList'));
+
+  /* ---------- 撮影作例：クリックで大きく表示 ---------- */
+  const lb = document.createElement('div');
+  lb.className = 'fd-lb'; lb.hidden = true;
+  lb.innerHTML = '<button type="button" class="fd-lb-x" aria-label="閉じる">×</button><img alt="">';
+  document.body.appendChild(lb);
+  const close = () => { lb.hidden = true; };
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  $$('.fd-gal-item').forEach((b) => b.addEventListener('click', () => {
+    const im = $('img', lb); im.src = b.dataset.full; im.alt = $('img', b).alt; lb.hidden = false;
+  }));
 })();

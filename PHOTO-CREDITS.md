@@ -161,3 +161,6 @@
 | すべて/dinner | dinner-candle-table.jpg | M F | https://unsplash.com/photos/fb0_wj2MZk4 | イメージ |
 | すべて/dinner | dinner-glasses-lights.jpg | Arthur Chauvineau | https://unsplash.com/photos/eNjFALLamYo | イメージ |
 | すべて/dinner | dinner-outdoor-table.jpg | Peter Burdon | https://unsplash.com/photos/sU6uJZIe-qw | イメージ |
+
+## images/fd/
+フライングドレスの撮影作例（運営者の共有ドライブ「写真／フライングドレス」から選出）。

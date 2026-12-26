@@ -7,6 +7,7 @@
 <meta name="description" content="ドバイの砂漠で、風になびくドレスを撮影するフライングドレス。撮影地・プラン・当日の流れをご案内します。">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/flyingdress.css">
 </head>
 <body data-page="flyingdress">
 <!--
@@ -20,7 +21,7 @@
 
 <main class="lp lp-dress">
   <section class="lp-hero" aria-labelledby="lpTitle">
-    <div class="lp-hero-img" data-scene-bg="dress" data-seed="fd-hero" data-pic="dress-figure-dune-ridge" data-w="900" data-h="560" role="img" aria-label="砂漠でドレスの裾が風になびくイメージ"></div>
+    <div class="lp-hero-img fd-hero-img" style="background-image:url(images/fd/hero-red.jpg)" role="img" aria-label="ドバイの砂漠で赤いドレスの裾が風に舞う撮影作例"></div>
     <div class="container">
       <div class="lp-hero-text">
         <p class="lp-kicker">FLYING DRESS</p>
@@ -98,16 +99,7 @@
         <h2 id="t-dress">ドレスのカラー</h2>
         <p>赤や青、白など、砂漠の色に映えるカラーをお選びいただけます。サイズは背中の編み上げで調整できるタイプが中心です。</p>
       </div>
-      <ul class="swatches">
-        <li><i style="--c:#d7263d"></i>レッド</li>
-        <li><i style="--c:#2456c9"></i>ロイヤルブルー</li>
-        <li><i style="--c:#f2c230"></i>イエロー</li>
-        <li><i style="--c:#1f9d7a"></i>エメラルド</li>
-        <li><i style="--c:#f08db0"></i>ピンク</li>
-        <li><i style="--c:#7b4bb5"></i>パープル</li>
-        <li><i style="--c:#f7f5f0"></i>ホワイト</li>
-        <li><i style="--c:#222222"></i>ブラック</li>
-      </ul>
+      <div class="fd-look"><figure class="fd-look-card"><img src="images/fd/red-sunset.jpg" alt="レッドのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#d7263d"></i><span><small>RED</small>レッド</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/blue.jpg" alt="ロイヤルブルーのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#2456c9"></i><span><small>ROYAL BLUE</small>ロイヤルブルー</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/yellow.jpg" alt="イエローのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#f2c230"></i><span><small>YELLOW</small>イエロー</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/green.jpg" alt="エメラルドのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#1f9d7a"></i><span><small>EMERALD</small>エメラルド</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/pink.jpg" alt="ピンクのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#f08db0"></i><span><small>PINK</small>ピンク</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/purple.jpg" alt="パープルのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#7b4bb5"></i><span><small>PURPLE</small>パープル</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/white.jpg" alt="ホワイトのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#f7f5f0"></i><span><small>WHITE</small>ホワイト</span></figcaption></figure><figure class="fd-look-card"><img src="images/fd/orange.jpg" alt="オレンジのドレスでの撮影作例" loading="lazy"><figcaption><i style="--c:#ef7a2b"></i><span><small>ORANGE</small>オレンジ</span></figcaption></figure></div>
       <p class="lp-note">※ ご用意できるカラー・サイズは、撮影地やプランによって異なります。</p>
     </div>
   </section>
@@ -132,16 +124,10 @@
     <div class="container">
       <div class="lp-head">
         <span class="lp-en">GALLERY</span>
-        <h2 id="t-gallery">撮影イメージ</h2>
+        <h2 id="t-gallery">撮影作例</h2>
       </div>
-      <div class="gal-grid">
-        <img data-scene="dress" data-seed="gal-1" data-pic="dress-red-road-back" data-w="450" data-h="600" alt="砂漠での撮影イメージ" loading="lazy">
-        <img data-scene="dress" data-seed="gal-2" data-pic="dress-red-shawl-dunes" data-w="450" data-h="600" alt="赤い砂丘での撮影イメージ" loading="lazy">
-        <img data-scene="dress" data-seed="gal-3" data-pic="dress-red-road-far" data-w="450" data-h="600" alt="砂漠の一本道での撮影イメージ" loading="lazy">
-        <img data-scene="dress" data-seed="gal-4" data-pic="dress-figure-wide-dunes" data-w="450" data-h="600" alt="夕暮れの砂漠での撮影イメージ" loading="lazy">
-      </div>
-      <!-- 運営者の方へ：上の4枚は雰囲気を伝えるためのイメージ写真です。自社の撮影作例が用意できたら data-pic を差し替え、下の注記を外してください -->
-      <p class="lp-note">※ 写真はイメージです。</p>
+      <div class="fd-gal"><button type="button" class="fd-gal-item wide" data-full="images/fd/red-wave.jpg"><img src="images/fd/red-wave.jpg" alt="風に舞う赤いドレス" loading="lazy"></button><button type="button" class="fd-gal-item tall" data-full="images/fd/red-back.jpg"><img src="images/fd/red-back.jpg" alt="後ろ姿の赤いドレス" loading="lazy"></button><button type="button" class="fd-gal-item " data-full="images/fd/couple-kiss.jpg"><img src="images/fd/couple-kiss.jpg" alt="カップルでの撮影" loading="lazy"></button><button type="button" class="fd-gal-item " data-full="images/fd/red-close.jpg"><img src="images/fd/red-close.jpg" alt="赤いドレスのアップ" loading="lazy"></button><button type="button" class="fd-gal-item wide" data-full="images/fd/group.jpg"><img src="images/fd/group.jpg" alt="友人グループでの撮影" loading="lazy"></button><button type="button" class="fd-gal-item tall" data-full="images/fd/red-spin.jpg"><img src="images/fd/red-spin.jpg" alt="裾を広げる赤いドレス" loading="lazy"></button><button type="button" class="fd-gal-item " data-full="images/fd/couple.jpg"><img src="images/fd/couple.jpg" alt="カップルの記念撮影" loading="lazy"></button><button type="button" class="fd-gal-item " data-full="images/fd/red-sit.jpg"><img src="images/fd/red-sit.jpg" alt="砂丘に座る赤いドレス" loading="lazy"></button></div>
+      <p class="lp-note">※ 掲載写真はドバイでの撮影作例です。</p>
     </div>
   </section>
 
