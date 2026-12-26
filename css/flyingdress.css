@@ -5,9 +5,9 @@
 .lp-dress .fd-hero-img { position: absolute; inset: 0; left: 0; background-position: 60% center; transform: scale(1.04); animation: fdZoom 14s ease-out forwards; }
 .lp-dress .lp-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(20, 10, 5, 0) 40%, rgba(20, 10, 5, .6) 100%), linear-gradient(0deg, rgba(20, 10, 5, .45), rgba(20, 10, 5, 0) 45%); pointer-events: none; }
 .lp-dress .lp-hero .container { position: relative; z-index: 1; width: 100%; display: flex; justify-content: flex-start; padding-bottom: 64px; }
-.lp-dress .lp-hero-text { max-width: 460px; }
+.lp-dress .lp-hero-text { max-width: 520px; }
 .lp-dress .lp-kicker { letter-spacing: .4em; color: #fff; opacity: .85; }
-.lp-dress .lp-title { color: #fff; font-size: clamp(36px, 5vw, 56px); letter-spacing: .08em; text-shadow: 0 2px 18px rgba(0, 0, 0, .3); }
+.lp-dress .lp-title { color: #fff; font-size: clamp(28px, 8vw, 52px); letter-spacing: .06em; white-space: nowrap; text-shadow: 0 2px 18px rgba(0, 0, 0, .3); }
 .lp-dress .lp-lead { color: rgba(255, 255, 255, .92); }
 .lp-dress .lp-tags li { color: #fff; background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); backdrop-filter: blur(6px); }
 .lp-dress .lp-hero .btn-outline { color: #fff; border-color: rgba(255, 255, 255, .8); background: transparent; }
