@@ -382,7 +382,7 @@ window.SITE_DATA = {
   banners: [
     { kicker: 'HOKKAIDO', title: '北海道の旅は\n小樽の日本信達と', foot: '提携：日本信達株式会社｜ツアーを見る', scene: 'lagoon', place: 'JAPAN Hokkaido', photo: 'hokkaido-otaru-canal-night', tone: '#2f6f9f', link: { area: 'JAPAN Hokkaido' } },
     { kicker: 'MEDIA', title: '『るるぶドバイ』に\n掲載されました', foot: '掲載ツアーを見る', scene: 'tower', photo: 'dubai-skyline-sunset', tone: '#d98a00', link: { tags: 'るるぶドバイ掲載' } },
-    { kicker: 'FLYING DRESS', title: 'フライングドレス撮影', foot: 'ドバイの砂漠で、風をまとう一枚を', scene: 'dress', photo: 'dress-figure-wide-dunes', tone: '#e8552f', href: 'flyingdress.html' },
+    { kicker: 'FLYING DRESS', title: 'フライングドレス撮影', foot: 'ドバイの砂漠で、風をまとう一枚を', scene: 'dress', img: 'images/fd/hero-red.jpg', photo: 'dress-figure-wide-dunes', tone: '#e8552f', href: 'flyingdress.html' },
     { kicker: 'FOR BUSINESS', title: '法人のお客様へ', foot: '不動産ツアー・リサーチツアー・社員旅行', scene: 'city', photo: 'dubai-marina-towers', tone: '#8a5a2b', href: 'corporate.html' },
     { kicker: 'JAPANESE GUIDE', title: '日本語ガイド安心ツアー', foot: 'はじめてのドバイでも安心', scene: 'tower', photo: 'dubai-creek-abra', tone: '#f08300', link: { tags: '日本語対応あり' } }
   ],
@@ -408,7 +408,7 @@ window.SITE_DATA = {
 
   /* 大きな特集（フライングドレス・法人向け） */
   features: [
-    { vertical: 'フライングドレス', title: '風をまとう一枚を。ドバイの砂漠で撮るフライングドレス', sub: 'ドレス貸出・カメラマン同行', scene: 'dress', photo: 'dress-red-road-back', href: 'flyingdress.html' },
+    { vertical: 'フライングドレス', title: '風をまとう一枚を。ドバイの砂漠で撮るフライングドレス', sub: 'ドレス貸出・カメラマン同行', scene: 'dress', img: 'images/fd/red-wave.jpg', photo: 'dress-red-road-back', href: 'flyingdress.html' },
     { vertical: '法人のお客様へ', title: '不動産ツアー・リサーチツアー・社員旅行を現地手配でサポート', sub: '企業・団体向けサービス', scene: 'tower', photo: 'dubai-townhouses-skyline', href: 'corporate.html' }
   ],
 
